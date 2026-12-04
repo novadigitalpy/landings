@@ -11,12 +11,22 @@ const PRODUCTO = {
   modelo: "HENGDA YQ30070",
 
   /* 1) ATENCIÓN */
-  badge: "🔥 Kit completo con 2 baterías",
-  titulo: "Dejá de barrer: soplá hojas, polvo y agua en segundos",
-  subtitulo: "Soplador inalámbrico HENGDA de 48V con 2 baterías intercambiables, cargador y estuche. Un solo equipo para el patio, el taller, el auto y la parrilla.",
+  badge: "ÚLTIMAS UNIDADES DISPONIBLES",
+  titulo: "Dejá de barrer. Soplá hojas, polvo y agua en segundos.",
+  subtitulo: "Inalámbrico, potente y con 2 baterías: patio, taller, auto y parrilla con un solo equipo.",
   precio: 250000, precioAntes: 0,
   chips: ["🚚 Envío GRATIS", "⚡ Entrega exprés en 48 hs máx.", "💳 Pago anticipado", "🔥 Pocas unidades"],
   banner: "soplador-limpieza.gif",
+
+  anuncio: ["🔥 POCAS UNIDADES DISPONIBLES", "🚚 ENVÍO GRATIS", "⚡ ENTREGA EXPRÉS EN 48 HS", "🛡️ GARANTÍA POR DEFECTO DE FÁBRICA"],
+  heroEtiquetas: ["⚡ 48V", "🔋 2 baterías incluidas", "🧰 Con estuche"],
+  confianzaBanner: [
+    {i:"🚚", t:"Envío GRATIS", d:"A todo el país"},
+    {i:"⚡", t:"Entrega exprés", d:"48 hs máximo"},
+    {i:"🛡️", t:"Garantía", d:"Por defecto de fábrica"},
+    {i:"🔒", t:"Pago seguro", d:"Transferencia con comprobante"},
+    {i:"💬", t:"Atención real", d:"Por WhatsApp"}
+  ],
 
   /* 2) PROBLEMA */
   problemaTitulo: "¿Te pasa alguna de estas?",
