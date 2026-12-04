@@ -30,7 +30,7 @@ function render(){
   $("#desc").style.display=P.precioAntes?"":"none";
   const an=P.anuncio.map(x=>`<span>${esc(x)}</span>`).join("");
   $("#anuncio").innerHTML=an+an+an+an;
-  $("#hmedia").innerHTML=(P.banner?`<div class="photo glass float" data-i="b"><img src="${P.banner}" alt="${esc(P.nombre)} en uso"></div>`:photo(0))+`<div class="etq">${(P.heroEtiquetas||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+  $("#hmedia").innerHTML=(P.banner?`<div class="photo glass float" data-i="b" style="aspect-ratio:${P.heroAspecto||'4/3'}"><img src="${P.banner}" alt="${esc(P.nombre)} en uso"></div>`:photo(0))+`<div class="etq">${(P.heroEtiquetas||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
   $("#trust").innerHTML=P.confianzaBanner.map(c=>`<div class="glass"><div class="i">${c.i}</div><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>`).join("");
   const T=(id,v)=>{$(id).textContent=v};
   T("#probTitulo",P.problemaTitulo); $("#probLista").innerHTML=P.problema.map(x=>`<li>${esc(x)}</li>`).join(""); T("#probCierre",P.problemaCierre);
