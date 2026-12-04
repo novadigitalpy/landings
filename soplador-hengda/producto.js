@@ -39,5 +39,5 @@ const PRODUCTO = {
   fotos: ["foto-producto.jpg","foto-estuche.jpg","foto-baterias.jpg","foto-detalle.jpg","uso-asado.jpg","uso-auto.jpg","uso-taller.jpg","uso-vereda.jpg","antes.jpg","despues.jpg"],
   fotosRespaldo: {4:"uso-mano.jpg",5:"pov-hojas.jpg",6:"foto-detalle.jpg",7:"uso-mano.jpg"}  // se usan si todavía no subiste la foto propia
 };
-const MODO_EDICION = true;       // false = oculta el botón Galería al publicar
+const MODO_EDICION = false;      // false = oculta el botón Galería al publicar
 const SELECTOR_DEMO = false;     // true = muestra selector de plantillas
