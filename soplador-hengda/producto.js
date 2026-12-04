@@ -110,6 +110,9 @@ const PRODUCTO = {
   testimoniosTitulo: "Lo que dicen quienes ya lo tienen",
   testimonios: [],
 
+  resenaTitulo: "Dejá tu reseña",
+  resenaTexto: "¿Ya lo tenés? Contanos tu experiencia. Revisamos cada reseña antes de publicarla.",
+
   /* 13) FAQ */
   faqTitulo: "Preguntas frecuentes",
   faq: [

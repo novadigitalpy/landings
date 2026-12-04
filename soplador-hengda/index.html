@@ -249,6 +249,34 @@ td:last-child,th:last-child{font-weight:700;color:var(--acc)}
 </div></section>
 
 <style>
+.rev{padding:26px}
+.rev form{display:grid;gap:10px;margin-top:14px}
+.rev input[type=text],.rev textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--txt);font:inherit}
+.rev label{font-size:.85rem;color:var(--mut);font-weight:600}
+.stars{display:flex;gap:6px;font-size:2rem;cursor:pointer;user-select:none}
+.stars span{opacity:.3;transition:.15s}.stars span{color:#f59e0b}.stars span.on{opacity:1}
+.rev .btn2{border:0;cursor:pointer;font-family:inherit}
+.rok{display:none;text-align:center;padding:16px;margin-top:12px}
+.tstars{color:#f59e0b;letter-spacing:2px}
+.tcard img{width:100%;border-radius:14px;margin-bottom:10px;aspect-ratio:1;object-fit:cover}
+</style>
+<section id="resena"><div class="wrap"><div class="glass rev">
+  <h2 id="rvTitulo"></h2><p class="sub" id="rvTexto"></p>
+  <form id="rform" novalidate>
+    <input type="text" name="rn" placeholder="Tu nombre" required>
+    <label>Tu puntuación</label>
+    <div class="stars" id="stars"><span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span></div>
+    <textarea name="rc" rows="3" placeholder="Tu comentario sobre el producto" required></textarea>
+    <label>📷 Foto (opcional)</label>
+    <input type="file" id="rfoto" accept="image/*">
+    <p class="err" id="rerr"></p>
+    <button class="btn2 wa" type="submit">⭐ Enviar mi reseña</button>
+  </form>
+  <div class="glass rok" id="rok"><b>🙌 ¡Gracias por tu reseña!</b><p class="sub" id="rokTxt" style="margin:8px 0"></p>
+    <button type="button" class="btn2" id="rShare" style="display:none">📎 Enviar mi foto por WhatsApp</button></div>
+</div></div></section>
+
+<style>
 .faq details{padding:16px 20px;margin-top:10px;cursor:pointer}
 .faq summary{font-weight:700;list-style:none}
 .faq summary::after{content:"+";float:right;font-size:1.3rem}
@@ -328,7 +356,8 @@ function render(){
   T("#specsTitulo",P.specsTitulo); $("#specs").innerHTML=P.specs.map(r=>`<tr><td>${esc(r[0])}</td><td style="color:var(--txt)">${esc(r[1])}</td></tr>`).join("");
   T("#ofTitulo",P.ofertaTitulo); T("#ofTexto",P.ofertaTexto); T("#ofPrecio",fmt(P.precio)); T("#ofNota",P.ofertaNota);
   T("#confTitulo",P.confianzaTitulo); $("#conf").innerHTML=P.confianza.map(c=>`<div class="glass card rv"><div class="ic">${c.i}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>`).join("");
-  if((P.testimonios||[]).length){$("#opiniones").style.display="";T("#testTitulo",P.testimoniosTitulo);$("#test").innerHTML=P.testimonios.map(t=>`<div class="glass card rv"><p>“${esc(t.t)}”</p><h3 style="margin-top:8px">${esc(t.n)}</h3></div>`).join("")}
+  if((P.testimonios||[]).length){$("#opiniones").style.display="";T("#testTitulo",P.testimoniosTitulo);$("#test").innerHTML=P.testimonios.map(t=>`<div class="glass card tcard rv">${t.f?`<img src="${esc(t.f)}" alt="Foto de ${esc(t.n)}" loading="lazy">`:""}<div class="tstars">${"★".repeat(t.e||5)}</div><p>“${esc(t.t)}”</p><h3 style="margin-top:8px">${esc(t.n)}</h3></div>`).join("")}
+  T("#rvTitulo",P.resenaTitulo); T("#rvTexto",P.resenaTexto);
   T("#pasosTitulo",P.pasosTitulo); $("#pasos").innerHTML=P.pasos.map(s=>`<div class="glass card rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
   T("#faqTitulo",P.faqTitulo); $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
   T("#resTitulo",P.reservaTitulo); T("#resTexto",P.reservaTexto);
@@ -391,6 +420,23 @@ $("#btnShare").addEventListener("click",()=>{
 
 {const vis=new Set();const io2=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));document.querySelector(".bar").classList.toggle("off",vis.size>0)});
 document.querySelectorAll(".hero .cta,#reservar").forEach(el=>io2.observe(el));}
+let stars=5,rfile=null;
+const paint=()=>document.querySelectorAll("#stars span").forEach(x=>x.classList.toggle("on",+x.dataset.v<=stars));paint();
+$("#stars").addEventListener("click",e=>{if(e.target.dataset.v){stars=+e.target.dataset.v;paint()}});
+$("#rform").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,n=f.rn.value.trim(),c=f.rc.value.trim(),err=$("#rerr");
+  if(!n||!c){err.textContent="Escribí tu nombre y tu comentario.";err.style.display="block";return}
+  err.style.display="none";rfile=$("#rfoto").files[0]||null;
+  const msg=`⭐ *NUEVA RESEÑA · ${PRODUCTO.marca}*\n\n📦 *Producto:* ${PRODUCTO.nombre}\n👤 *Nombre:* ${n}\n⭐ *Puntuación:* ${"★".repeat(stars)}${"☆".repeat(5-stars)} (${stars}/5)\n💬 *Comentario:* ${c}\n📷 *Foto:* ${rfile?"la envío a continuación":"sin foto"}\n\n✅ Autorizo publicar mi reseña.`;
+  window.open("https://wa.me/"+PRODUCTO.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+  $("#rok").style.display="block";$("#rokTxt").textContent="Se abrió WhatsApp con tu reseña. La publicamos después de revisarla.";
+  $("#rShare").style.display=rfile?"":"none";
+});
+$("#rShare").addEventListener("click",()=>{
+  if(rfile&&navigator.canShare&&navigator.canShare({files:[rfile]}))navigator.share({files:[rfile],text:"Foto de mi reseña"}).catch(()=>{});
+  else $("#rokTxt").textContent="Abrí el chat de WhatsApp y adjuntá tu foto con el clip 📎.";
+});
+
 if(SELECTOR_DEMO){
   const names=[["dark","Dark Glass"],["aurora","Aurora Clara"],["popular","Popular PY"]];
   $("#demo").innerHTML=names.map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join("");
