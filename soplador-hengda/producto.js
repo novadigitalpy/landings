@@ -121,9 +121,20 @@ const PRODUCTO = {
   pago: {
     // COMPLETAR con tus datos reales (si queda vacío, se muestra solo el botón de WhatsApp)
     datos: [
-      // ["Banco", ""], ["Titular", ""], ["Nº de cuenta", ""], ["CI / RUC", ""], ["Alias / Tigo Money", ""]
+      ["--","Opción 1 · Banco Familiar (cuenta Eko)"],
+      ["Titular","JORGE DAVID GONZALEZ ESPINOLA"],
+      ["Banco","Familiar"],
+      ["Cuenta (desde Banco Familiar)","81-5503065"],
+      ["Cuenta (desde otros bancos)","815503065"],
+      ["Alias / Cédula","5334680"],
+      ["Teléfono","+595984723961"],
+      ["--","Opción 2 · SIP (cuenta Mango)"],
+      ["Entidad","TU FINANCIERA"],
+      ["Nº de cuenta","2047897601"],
+      ["Beneficiario","Yenny Vanesa Gonzalez Ojeda"],
+      ["Cédula","7800674"]
     ],
-    nota: "Transferí el monto exacto y guardá el comprobante."
+    nota: "Transferí el monto exacto y guardá el comprobante. ¿Necesitás factura legal? Completá tu RUC y razón social en el formulario."
   },
 
   /* 14) CIERRE */
