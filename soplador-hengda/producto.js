@@ -115,6 +115,7 @@ const PRODUCTO = {
 
   /* 13) FAQ */
   faqTitulo: "Preguntas frecuentes",
+  faqComun: [],
   faq: [
     {q:"¿Qué incluye?", a:"El soplador HENGDA YQ30070, 2 baterías de litio de 48V, el cargador de pared y el estuche."},
     {q:"¿Sirve para avivar las brasas del asado?", a:"Sí. El soplido concentrado te ayuda a avivar las brasas de la parrilla en segundos."},
