@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soplador de Aire Potente HENGDA 48V | Nova Digital</title>
+<style>
+:root{--bg:#09090b;--bg2:#0b0f19;--txt:#fff;--mut:#a1a1aa;--acc:#22d3ee;--acc2:#a855f7;--btn1:#25d366;--btn2:#16a34a;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.14);--o1:#2563eb;--o2:#a855f7;--o3:#06b6d4}
+body.aurora{--bg:#f4f1ff;--bg2:#eaf6ff;--txt:#14112b;--mut:#4b4766;--acc:#7c3aed;--acc2:#ec4899;--card:rgba(255,255,255,.55);--bd:rgba(255,255,255,.9);--o1:#c4b5fd;--o2:#fbcfe8;--o3:#a5f3fc}
+body.popular{--bg:#fff7e6;--bg2:#fffdf5;--txt:#1b1300;--mut:#5c4a1e;--acc:#e11d48;--acc2:#f59e0b;--card:#fff;--bd:#1b1300;--o1:#fde68a;--o2:#fecdd3;--o3:#bbf7d0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--txt);line-height:1.5;overflow-x:hidden;padding-bottom:110px;transition:background .4s,color .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.55;z-index:0;pointer-events:none}
+.orb.a{width:420px;height:420px;background:var(--o1);top:-100px;left:-120px}
+.orb.b{width:380px;height:380px;background:var(--o2);top:35%;right:-140px}
+.orb.c{width:340px;height:340px;background:var(--o3);bottom:-120px;left:20%}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.glass{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-top-color:rgba(255,255,255,.35);border-radius:22px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}
+body.popular .glass{box-shadow:6px 6px 0 var(--bd);backdrop-filter:none;border-width:2px;border-radius:18px}
+h1,h2{line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;margin-bottom:10px}
+p.sub{color:var(--mut)}
+section{padding:46px 0}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.popular .grad{color:var(--acc);background:none}
+</style>
+
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<style>
+.demo{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:999px}
+.demo button{border:0;background:transparent;color:var(--txt);font:600 12px inherit;font-family:inherit;padding:7px 12px;border-radius:999px;cursor:pointer}
+.demo button.on{background:var(--acc);color:#fff}
+.nav{display:flex;justify-content:center;padding-top:62px}
+.nav .pill{display:flex;gap:18px;align-items:center;padding:10px 22px;border-radius:999px;font-size:.9rem;font-weight:600}
+.nav a{color:var(--txt);text-decoration:none;opacity:.8}
+.logo{font-weight:800;opacity:1}
+</style>
+<div class="demo glass" id="demo"></div>
+<header class="nav"><nav class="pill glass"><span class="logo" id="marca"></span><a href="#beneficios">Beneficios</a><a href="#faq">Preguntas</a></nav></header>
+
+<main>
+<style>
+.hero{padding:36px 0 20px;text-align:center}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:16px}
+.hero p.sub{max-width:620px;margin:14px auto 0;font-size:1.05rem}
+.precio{margin:22px 0 6px;display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}
+.precio b{font-size:clamp(2rem,8vw,3rem)}
+.precio s{color:var(--mut)}
+.precio em{font-style:normal;font-weight:800;background:var(--acc2);color:#fff;padding:3px 10px;border-radius:8px;font-size:.85rem}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--mut)}
+.meta span{padding:6px 12px;border-radius:999px}
+.stage{margin-top:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.stage .tall{grid-row:span 2}
+@media(max-width:640px){.stage{grid-template-columns:1fr 1fr}.stage .tall{grid-column:span 2;grid-row:auto}}
+</style>
+<section class="hero"><div class="wrap">
+  <span class="badge glass" id="badge"></span>
+  <h1 id="titulo"></h1>
+  <p class="sub" id="subtitulo"></p>
+  <div class="precio"><b class="grad" id="precio"></b><s id="precioAntes"></s><em id="desc"></em></div>
+  <div class="meta" id="meta"></div>
+  <div class="stage" id="stage"></div>
+</div></section>
+
+<style>
+.photo{position:relative;overflow:hidden;aspect-ratio:1/1;cursor:zoom-in;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.photo.tall{aspect-ratio:auto;min-height:340px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photo:hover img{transform:scale(1.07)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s}
+.photo:hover::after{transform:translateX(120%)}
+.float{animation:flo 6s ease-in-out infinite}
+.float:nth-child(2){animation-delay:-2s}.float:nth-child(3){animation-delay:-4s}
+@keyframes flo{50%{translate:0 -8px}}
+.photo.mini{animation:none;margin-bottom:12px;border-radius:16px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+</style>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.card{padding:22px;position:relative;overflow:hidden}
+.card .ic{font-size:1.8rem;margin-bottom:8px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--mut);font-size:.95rem}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.prob{padding:26px;margin-top:18px}
+.prob li{margin:8px 0 8px 18px;color:var(--mut)}
+.steps{counter-reset:s}
+.steps .card::after{counter-increment:s;content:counter(s);position:absolute;right:16px;top:8px;font-size:3rem;font-weight:800;opacity:.12}
+</style>
+<section><div class="wrap">
+  <h2 id="probTitulo"></h2>
+  <div class="glass prob"><ul id="probLista"></ul><p class="sub" id="probCierre" style="margin-top:12px;font-weight:600;color:var(--txt)"></p></div>
+</div></section>
+
+<section id="beneficios"><div class="wrap">
+  <h2>Por qué <span class="grad">funciona</span></h2>
+  <div class="grid" id="beneficios-grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Mirá los detalles</h2><p class="sub">Tocá cualquier foto para verla en grande. Incluye antes y después de limpiar.</p>
+  <div class="grid" id="galeria" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Pedilo en <span class="grad">3 pasos</span></h2>
+  <div class="grid steps" id="pasos"></div>
+</div></section>
+
+
+
+<style>
+.faq details{padding:16px 20px;margin-top:10px;cursor:pointer}
+.faq summary{font-weight:700;list-style:none}
+.faq summary::after{content:"+";float:right;font-size:1.3rem}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:8px;color:var(--mut)}
+.garantia{padding:26px;text-align:center;margin-top:10px}
+</style>
+<section id="faq"><div class="wrap faq">
+  <h2>Preguntas frecuentes</h2>
+  <div id="faq-lista"></div>
+  <div class="glass garantia"><div style="font-size:2rem">🛡️</div><h3 id="garantiaT"></h3><p class="sub" id="garantiaD"></p></div>
+</div></section>
+</main>
+
+<style>
+footer{text-align:center;padding:30px 20px;color:var(--mut);font-size:.85rem}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.bar .in{pointer-events:auto;width:min(560px,100%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
+.bar .tx{white-space:nowrap;font-size:.78rem;line-height:1.2;color:var(--mut)}.bar .tx b{display:block;color:var(--txt);font-size:1rem}
+#pedir{margin-left:auto;text-decoration:none;color:#fff;font-weight:800;padding:14px 18px;border-radius:999px;background:linear-gradient(135deg,var(--btn1),var(--btn2));box-shadow:0 8px 24px -6px rgba(37,211,102,.7);animation:pulso 2.2s infinite;white-space:nowrap}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.edit{position:fixed;left:12px;bottom:92px;z-index:55;border:0;cursor:pointer;font:700 12px inherit;font-family:inherit;color:var(--txt);padding:9px 13px;border-radius:999px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:90vh;border-radius:14px}
+</style>
+<footer id="pie"></footer>
+
+<div class="bar"><div class="in glass"><div class="tx"><b id="barPrecio"></b><span id="barTxt"></span></div><a id="pedir" href="#" target="_blank" rel="noopener"></a></div></div>
+<button class="edit glass" id="editBtn" type="button">📷 Galería</button>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="producto.js"></script>
+<script>
+/* ======================================================================== */
+
+const $ = s => document.querySelector(s);
+const fmt = n => PRODUCTO.moneda + " " + n.toLocaleString("es-PY").replace(/,/g,".");
+const emojis = ["🍱","🔥","🚗","🧼","⭐","📦","💡","✅"];
+const palette = [["#6366f1","#22d3ee"],["#f43f5e","#f59e0b"],["#10b981","#06b6d4"],["#a855f7","#ec4899"],["#f59e0b","#ef4444"],["#3b82f6","#8b5cf6"]];
+const ph = i => { const [a,b]=palette[i%palette.length]; const s=`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='600' height='600' fill='url(#g)'/><circle cx='460' cy='140' r='120' fill='rgba(255,255,255,.18)'/><text x='300' y='350' font-size='190' text-anchor='middle'>${emojis[i%emojis.length]}</text></svg>`; return "data:image/svg+xml;utf8,"+encodeURIComponent(s); };
+let pool = [...PRODUCTO.fotos];
+const foto = i => pool.length ? pool[i % pool.length] : ph(i);
+
+function fb(img){const r=(PRODUCTO.fotosRespaldo||{})[img.dataset.i];img.onerror=null;if(r)img.src=r}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function photo(i, cls=""){return `<div class="photo glass float ${cls}" data-i="${i}"><img src="${foto(i)}" data-i="${i}" alt="${esc(PRODUCTO.nombre)} foto ${i+1}" loading="lazy" onerror="fb(this)"></div>`}
+
+function render(){
+  const P=PRODUCTO;
+  document.body.className=P.tema==="dark"?"":P.tema;
+  document.title=P.nombre+" | "+P.marca;
+  $("#marca").textContent=P.marca; $("#badge").textContent=P.badge;
+  $("#titulo").innerHTML=esc(P.titulo); $("#subtitulo").textContent=P.subtitulo;
+  $("#precio").textContent=fmt(P.precio); $("#precioAntes").textContent=P.precioAntes?fmt(P.precioAntes):"";
+  $("#desc").textContent=P.precioAntes?"-"+Math.round((1-P.precio/P.precioAntes)*100)+"%":"";
+  $("#desc").style.display=P.precioAntes?"":"none";
+  $("#meta").innerHTML=[P.envio,P.pago,P.stock].map(x=>`<span class="glass">${esc(x)}</span>`).join("");
+  $("#stage").innerHTML=(P.banner?`<div class="photo glass float tall" data-i="b"><img src="${P.banner}" alt="${esc(P.nombre)} en uso" style="object-position:center"></div>`:photo(0,"tall"))+photo(0)+photo(2);
+  $("#probTitulo").textContent=P.problemaTitulo;
+  $("#probLista").innerHTML=P.problema.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#probCierre").textContent=P.problemaCierre;
+  $("#beneficios-grid").innerHTML=P.beneficios.map(b=>`<div class="glass card rv">${photo(b.f,"mini")}<div class="ic">${b.i}</div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join("");
+  $("#galeria").innerHTML=[8,9,3,1].map(i=>photo(i)).join("");
+  $("#pasos").innerHTML=P.pasos.map(s=>`<div class="glass card rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
+  $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+  $("#garantiaT").textContent=P.garantiaT; $("#garantiaD").textContent=P.garantiaD;
+  $("#pie").textContent="© "+new Date().getFullYear()+" "+P.marca+" · Paraguay";
+  $("#barPrecio").textContent=fmt(P.precio); $("#barTxt").textContent="Pagás al recibir";
+  const a=$("#pedir"); a.textContent="💬 "+P.textoBoton;
+  a.href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
+  $("#editBtn").style.display=MODO_EDICION?"":"none";
+  bind();
+}
+
+function bind(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+  document.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+  document.querySelectorAll(".photo").forEach(p=>{
+    p.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=p.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`});
+    p.addEventListener("pointerleave",()=>p.style.transform="");
+    p.addEventListener("click",()=>{$("#lb img").src=p.querySelector("img").src;$("#lb").classList.add("on")});
+  });
+}
+$("#lb").addEventListener("click",()=>$("#lb").classList.remove("on"));
+$("#editBtn").addEventListener("click",()=>$("#file").click());
+$("#file").addEventListener("change",e=>{
+  const files=[...e.target.files]; if(!files.length)return;
+  Promise.all(files.map(f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)}))).then(urls=>{pool=urls;render()});
+});
+
+if(SELECTOR_DEMO){
+  const names=[["dark","Dark Glass"],["aurora","Aurora Clara"],["popular","Popular PY"]];
+  $("#demo").innerHTML=names.map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join("");
+  $("#demo").addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;PRODUCTO.tema=t;render();mark()});
+  const mark=()=>document.querySelectorAll("#demo button").forEach(b=>b.classList.toggle("on",b.dataset.t===PRODUCTO.tema));
+  render();mark();
+}else{$("#demo").remove();render()}
+</script>
+</body>
+</html>
