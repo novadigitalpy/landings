@@ -178,6 +178,14 @@ td:last-child,th:last-child{font-weight:700;color:var(--acc)}
 .dato{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}
 .dato span{color:var(--mut);font-size:.85rem}.dato b{display:block;overflow-wrap:anywhere}
 .dato button{border:1px solid var(--bd);background:var(--card);color:var(--txt);border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer}
+.cta-card{border-radius:18px;margin:14px 0;overflow:hidden;border:2px solid var(--c);background:var(--card)}
+.cta-card header{background:var(--c);color:#fff;padding:12px 16px}
+.cta-card header b{display:block;font-size:1.05rem;font-weight:800}
+.cta-card header small{opacity:.92;font-weight:600}
+.cta-card .body{padding:4px 16px 14px}
+.cta-card .dato b{font-weight:800}
+.cta-card .dato span{color:var(--c);font-weight:800;text-transform:uppercase;font-size:.72rem;letter-spacing:.04em}
+.cta-card .all{display:block;width:100%;border:0;cursor:pointer;margin-top:12px;padding:14px;border-radius:12px;background:var(--c);color:#fff;font-family:inherit;font-weight:800;font-size:1rem}
 .monto{font-size:1.8rem;font-weight:800;margin:6px 0}
 .pay form{display:grid;gap:10px}
 .pay input,.pay textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--txt);font:inherit}
@@ -307,9 +315,9 @@ function render(){
   T("#faqTitulo",P.faqTitulo); $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
   T("#resTitulo",P.reservaTitulo); T("#resTexto",P.reservaTexto);
   T("#payMonto",fmt(P.precio)); T("#payNota",P.pago.nota);
-  const ds=P.pago.datos||[];
-  $("#payDatos").innerHTML=ds.map(d=>d[0]==="--"?`<h3 style="margin:16px 0 4px;font-size:1rem">${esc(d[1])}</h3>`:`<div class="dato"><div><span>${esc(d[0])}</span><b>${esc(d[1])}</b></div><button type="button" data-c="${esc(d[1])}">Copiar</button></div>`).join("");
-  $("#btnPagar").style.display=ds.length?"":"none";
+  const cs=P.pago.cuentas||[];
+  $("#payDatos").innerHTML=cs.map((c,k)=>`<div class="cta-card" style="--c:${c.color}"><header><b>${esc(c.titulo)}</b><small>${esc(c.sub||"")}</small></header><div class="body">${c.datos.map(d=>`<div class="dato"><div><span>${esc(d[0])}</span><b>${esc(d[1])}</b></div><button type="button" data-c="${esc(d[1])}">Copiar</button></div>`).join("")}<button type="button" class="all" data-k="${k}">📋 Copiar todos los datos de esta cuenta</button></div></div>`).join("");
+  $("#btnPagar").style.display=cs.length?"":"none";
   $("#btnConsulta").href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
   T("#cierreT",P.cierreTitulo); T("#cierreD",P.cierreTexto);
   $("#pie").textContent="© "+new Date().getFullYear()+" "+P.marca+" · Paraguay";
@@ -339,7 +347,14 @@ $("#file").addEventListener("change",e=>{
 });
 
 $("#btnPagar").addEventListener("click",()=>{$("#pay").classList.toggle("on");if($("#pay").classList.contains("on"))$("#pay").scrollIntoView({behavior:"smooth",block:"start"})});
-$("#payDatos").addEventListener("click",e=>{const c=e.target.dataset.c;if(c==null)return;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(()=>{}).finally(()=>{e.target.textContent="¡Copiado!";setTimeout(()=>e.target.textContent="Copiar",1500)})});
+$("#payDatos").addEventListener("click",e=>{
+  const t=e.target;let txt=t.dataset.c;
+  if(t.dataset.k!=null){const c=PRODUCTO.pago.cuentas[t.dataset.k];txt=c.titulo+"\n"+c.datos.map(d=>d[0]+": "+d[1]).join("\n")}
+  if(txt==null)return;const old=t.textContent;
+  const done=()=>{t.textContent="¡Copiado! ✅";setTimeout(()=>t.textContent=old,1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
+  else{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove();done()}
+});
 let compFile=null;
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),P=PRODUCTO,err=$("#err");
