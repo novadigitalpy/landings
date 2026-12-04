@@ -100,27 +100,86 @@ body.popular .grad{color:var(--acc);background:none}
 .steps{counter-reset:s}
 .steps .card::after{counter-increment:s;content:counter(s);position:absolute;right:16px;top:8px;font-size:3rem;font-weight:800;opacity:.12}
 </style>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{padding:10px 16px;border-radius:999px;font-weight:600;font-size:.95rem}
+.cta{display:inline-block;margin-top:20px;text-decoration:none;color:#fff;font-weight:800;padding:16px 26px;border-radius:999px;background:linear-gradient(135deg,var(--btn1),var(--btn2));box-shadow:0 10px 28px -8px rgba(37,211,102,.7)}
+.ctaw{text-align:center}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin-top:20px}
+@media(max-width:640px){.kit{grid-template-columns:1fr}}
+.kit ul{list-style:none;padding:0}
+.kit li{padding:12px 0;border-bottom:1px solid var(--bd);font-weight:600}
+.kit li::before{content:"✅ "}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.92rem}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--bd)}
+th{font-size:.85rem}
+td:last-child,th:last-child{font-weight:700;color:var(--acc)}
+.tw{padding:8px 14px;overflow-x:auto}
+.oferta{padding:30px;text-align:center}
+.oferta .big{font-size:2.6rem;font-weight:800;margin:6px 0}
+.vid{width:100%;border-radius:18px;display:block;margin-top:18px;background:#000}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ba small{display:block;text-align:center;font-weight:700;margin-top:6px}
+.cierre{padding:34px 22px;text-align:center}
+</style>
+
 <section><div class="wrap">
   <h2 id="probTitulo"></h2>
   <div class="glass prob"><ul id="probLista"></ul><p class="sub" id="probCierre" style="margin-top:12px;font-weight:600;color:var(--txt)"></p></div>
 </div></section>
 
+<section><div class="wrap">
+  <h2 id="solTitulo"></h2><p class="sub" id="solTexto"></p>
+  <div class="ctaw"><a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+</div></section>
+
 <section id="beneficios"><div class="wrap">
   <h2>Por qué <span class="grad">funciona</span></h2>
   <div class="grid" id="beneficios-grid"></div>
+  <h2 id="usosTitulo" style="margin-top:34px"></h2>
+  <div class="chips" id="usos"></div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Mirá los detalles</h2><p class="sub">Tocá cualquier foto para verla en grande. Incluye antes y después de limpiar.</p>
-  <div class="grid" id="galeria" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
+  <h2 id="kitTitulo"></h2>
+  <div class="glass card kit"><div id="kitFoto"></div><ul id="kitLista"></ul></div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Pedilo en <span class="grad">3 pasos</span></h2>
+  <h2 id="accionTitulo"></h2><p class="sub" id="accionTexto"></p>
+  <video class="vid" id="video" muted loop playsinline autoplay controls preload="metadata"></video>
+  <div class="ba" id="ba"></div>
+  <div class="ctaw"><a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="compTitulo"></h2>
+  <div class="glass tw"><table id="comp"></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="specsTitulo"></h2>
+  <div class="glass tw"><table id="specs"></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="glass oferta"><h2 id="ofTitulo"></h2><p class="sub" id="ofTexto"></p><div class="big grad" id="ofPrecio"></div><p class="sub" id="ofNota"></p>
+  <a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="confTitulo"></h2>
+  <div class="grid" id="conf"></div>
+</div></section>
+
+<section id="opiniones" style="display:none"><div class="wrap">
+  <h2 id="testTitulo"></h2><div class="grid" id="test"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="pasosTitulo"></h2>
   <div class="grid steps" id="pasos"></div>
 </div></section>
-
-
 
 <style>
 .faq details{padding:16px 20px;margin-top:10px;cursor:pointer}
@@ -128,12 +187,15 @@ body.popular .grad{color:var(--acc);background:none}
 .faq summary::after{content:"+";float:right;font-size:1.3rem}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin-top:8px;color:var(--mut)}
-.garantia{padding:26px;text-align:center;margin-top:10px}
 </style>
 <section id="faq"><div class="wrap faq">
-  <h2>Preguntas frecuentes</h2>
+  <h2 id="faqTitulo"></h2>
   <div id="faq-lista"></div>
-  <div class="glass garantia"><div style="font-size:2rem">🛡️</div><h3 id="garantiaT"></h3><p class="sub" id="garantiaD"></p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="glass cierre"><h2 id="cierreT"></h2><p class="sub" id="cierreD"></p>
+  <a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
 </div></section>
 </main>
 
@@ -148,7 +210,7 @@ footer{text-align:center;padding:30px 20px;color:var(--mut);font-size:.85rem}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
 .lb.on{display:flex}.lb img{max-width:100%;max-height:90vh;border-radius:14px}
 </style>
-<footer id="pie"></footer>
+<footer id="pie" style="padding-bottom:100px"></footer>
 
 <div class="bar"><div class="in glass"><div class="tx"><b id="barPrecio"></b><span id="barTxt"></span></div><a id="pedir" href="#" target="_blank" rel="noopener"></a></div></div>
 <button class="edit glass" id="editBtn" type="button">📷 Galería</button>
@@ -180,20 +242,31 @@ function render(){
   $("#precio").textContent=fmt(P.precio); $("#precioAntes").textContent=P.precioAntes?fmt(P.precioAntes):"";
   $("#desc").textContent=P.precioAntes?"-"+Math.round((1-P.precio/P.precioAntes)*100)+"%":"";
   $("#desc").style.display=P.precioAntes?"":"none";
-  $("#meta").innerHTML=[P.envio,P.pago,P.stock].map(x=>`<span class="glass">${esc(x)}</span>`).join("");
+  $("#meta").innerHTML=P.chips.map(x=>`<span class="glass">${esc(x)}</span>`).join("");
   $("#stage").innerHTML=(P.banner?`<div class="photo glass float tall" data-i="b"><img src="${P.banner}" alt="${esc(P.nombre)} en uso" style="object-position:center"></div>`:photo(0,"tall"))+photo(0)+photo(2);
-  $("#probTitulo").textContent=P.problemaTitulo;
-  $("#probLista").innerHTML=P.problema.map(x=>`<li>${esc(x)}</li>`).join("");
-  $("#probCierre").textContent=P.problemaCierre;
+  const T=(id,v)=>{$(id).textContent=v};
+  T("#probTitulo",P.problemaTitulo); $("#probLista").innerHTML=P.problema.map(x=>`<li>${esc(x)}</li>`).join(""); T("#probCierre",P.problemaCierre);
+  T("#solTitulo",P.solucionTitulo); T("#solTexto",P.solucionTexto);
   $("#beneficios-grid").innerHTML=P.beneficios.map(b=>`<div class="glass card rv">${photo(b.f,"mini")}<div class="ic">${b.i}</div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join("");
-  $("#galeria").innerHTML=[8,9,3,1].map(i=>photo(i)).join("");
-  $("#pasos").innerHTML=P.pasos.map(s=>`<div class="glass card rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
-  $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
-  $("#garantiaT").textContent=P.garantiaT; $("#garantiaD").textContent=P.garantiaD;
+  T("#usosTitulo",P.usosTitulo); $("#usos").innerHTML=P.usos.map(u=>`<span class="glass">${esc(u)}</span>`).join("");
+  T("#kitTitulo",P.kitTitulo); $("#kitFoto").innerHTML=photo(P.kitFoto); $("#kitLista").innerHTML=P.kit.map(k=>`<li>${esc(k)}</li>`).join("");
+  T("#accionTitulo",P.accionTitulo); T("#accionTexto",P.accionTexto);
+  if(P.video){$("#video").src=P.video}else{$("#video").remove()}
+  $("#ba").innerHTML=(P.antesDespues||[]).map((i,k)=>`<div>${photo(i)}<small>${k?"Después":"Antes"}</small></div>`).join("");
+  T("#compTitulo",P.compTitulo);
+  $("#comp").innerHTML=`<tr><th></th><th>${esc(P.compCols[0])}</th><th>${esc(P.compCols[1])}</th></tr>`+P.comp.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+  T("#specsTitulo",P.specsTitulo); $("#specs").innerHTML=P.specs.map(r=>`<tr><td>${esc(r[0])}</td><td style="color:var(--txt)">${esc(r[1])}</td></tr>`).join("");
+  T("#ofTitulo",P.ofertaTitulo); T("#ofTexto",P.ofertaTexto); T("#ofPrecio",fmt(P.precio)); T("#ofNota",P.ofertaNota);
+  T("#confTitulo",P.confianzaTitulo); $("#conf").innerHTML=P.confianza.map(c=>`<div class="glass card rv"><div class="ic">${c.i}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>`).join("");
+  if((P.testimonios||[]).length){$("#opiniones").style.display="";T("#testTitulo",P.testimoniosTitulo);$("#test").innerHTML=P.testimonios.map(t=>`<div class="glass card rv"><p>“${esc(t.t)}”</p><h3 style="margin-top:8px">${esc(t.n)}</h3></div>`).join("")}
+  T("#pasosTitulo",P.pasosTitulo); $("#pasos").innerHTML=P.pasos.map(s=>`<div class="glass card rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
+  T("#faqTitulo",P.faqTitulo); $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+  T("#cierreT",P.cierreTitulo); T("#cierreD",P.cierreTexto);
   $("#pie").textContent="© "+new Date().getFullYear()+" "+P.marca+" · Paraguay";
   $("#barPrecio").textContent=fmt(P.precio); $("#barTxt").textContent="Pagás al recibir";
-  const a=$("#pedir"); a.textContent="💬 "+P.textoBoton;
-  a.href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
+  const href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
+  const a=$("#pedir"); a.textContent="💬 "+P.textoBoton; a.href=href;
+  document.querySelectorAll(".js-pedir").forEach(x=>{x.href=href;x.textContent="💬 "+P.textoBotonInline});
   $("#editBtn").style.display=MODO_EDICION?"":"none";
   bind();
 }
