@@ -3,8 +3,8 @@ const PRODUCTO = {
   tema: "aurora",               // "aurora" | "dark" | "popular"
   marca: "Nova Luxe",
   whatsapp: "595984723961",     // número con código de país, sin + ni espacios
-  textoBoton: "Pedir por WhatsApp",
-  textoBotonInline: "Quiero el mío por WhatsApp",
+  textoBoton: "Reservar mi unidad",
+  textoBotonInline: "Reservar mi unidad ahora",
   mensajeWsp: "Hola! Quiero pedir el {producto}. ¿Me confirman disponibilidad?",
   moneda: "Gs.",
   nombre: "Soplador de Aire Potente HENGDA 48V",
@@ -82,7 +82,7 @@ const PRODUCTO = {
   /* 10) CONFIANZA */
   confianzaTitulo: "Comprá con tranquilidad",
   confianza: [
-    {i:"🔒", t:"Pago anticipado simple", d:"Te pasamos los datos de pago por WhatsApp y apartamos tu unidad."},
+    {i:"🔒", t:"Pago anticipado simple", d:"Transferís con los datos de la página y apartamos tu unidad."},
     {i:"🚚", t:"Envío gratis y exprés", d:"No pagás el envío. Entrega en 48 hs máximo."},
     {i:"💬", t:"Te atendemos por WhatsApp", d:"Resolvemos tus dudas antes y después de la compra."},
     {i:"🛡️", t:"Garantía por defecto de fábrica", d:"Cubierta según los Términos y Condiciones de Nova Luxe."}
@@ -91,8 +91,8 @@ const PRODUCTO = {
   /* 11) PASOS */
   pasosTitulo: "Pedilo en 3 pasos",
   pasos: [
-    {t:"Tocá el botón de pedido", d:"Se abre WhatsApp con tu pedido listo."},
-    {t:"Confirmá tus datos y pagá", d:"Nombre, ciudad y dirección; te pasamos los datos del pago anticipado."},
+    {t:"Reservá tu unidad", d:"Tocá el botón y elegí pagar ahora o consultar por WhatsApp."},
+    {t:"Transferí y completá tus datos", d:"Subí tu comprobante y tus datos de entrega. Se envían directo a nuestro WhatsApp."},
     {t:"Recibilo en 48 hs", d:"Envío exprés gratis a tu puerta, máximo 48 hs."}
   ],
 
@@ -109,11 +109,22 @@ const PRODUCTO = {
     {q:"¿Cuánto dura la batería?", a:"Depende del uso. Con 2 baterías podés cambiar de una a otra y seguir trabajando sin esperar la carga."},
     {q:"¿Cómo se carga?", a:"Con el cargador de pared incluido. Es práctico: cargás una batería mientras usás la otra."},
     {q:"¿Es pesado?", a:"Es portátil y se maneja con una sola mano."},
-    {q:"¿Cómo pago?", a:"El pago es anticipado, por la poca disponibilidad de unidades. Escribinos por WhatsApp y te pasamos los datos. El envío no tiene costo para vos."},
+    {q:"¿Cómo pago?", a:"El pago es anticipado por transferencia, por la poca disponibilidad de unidades. En la sección Reservá tu unidad están los datos para transferir; después subís el comprobante y tus datos, y lo recibimos en el acto. El envío no tiene costo."},
     {q:"¿Cuánto tarda y cuánto cuesta el envío?", a:"El envío es gratis y exprés: máximo 48 hs de entrega. Confirmanos tu ciudad por WhatsApp."},
     {q:"¿Tiene garantía?", a:"Sí, por defecto de fábrica, según los Términos y Condiciones de Nova Luxe."},
     {q:"¿Puedo pedir más de uno?", a:"Consultanos la disponibilidad por WhatsApp: son pocas unidades."}
   ],
+
+  /* 13b) RESERVA Y PAGO POR TRANSFERENCIA */
+  reservaTitulo: "Reservá tu unidad",
+  reservaTexto: "Elegí cómo querés avanzar. Son pocas unidades.",
+  pago: {
+    // COMPLETAR con tus datos reales (si queda vacío, se muestra solo el botón de WhatsApp)
+    datos: [
+      // ["Banco", ""], ["Titular", ""], ["Nº de cuenta", ""], ["CI / RUC", ""], ["Alias / Tigo Money", ""]
+    ],
+    nota: "Transferí el monto exacto y guardá el comprobante."
+  },
 
   /* 14) CIERRE */
   cierreTitulo: "Tu patio, tu taller y tu auto, siempre limpios",

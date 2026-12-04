@@ -130,7 +130,7 @@ td:last-child,th:last-child{font-weight:700;color:var(--acc)}
 
 <section><div class="wrap">
   <h2 id="solTitulo"></h2><p class="sub" id="solTexto"></p>
-  <div class="ctaw"><a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+  <div class="ctaw"><a class="cta js-pedir" href="#reservar"></a></div>
 </div></section>
 
 <section id="beneficios"><div class="wrap">
@@ -149,7 +149,7 @@ td:last-child,th:last-child{font-weight:700;color:var(--acc)}
   <h2 id="accionTitulo"></h2><p class="sub" id="accionTexto"></p>
   <video class="vid" id="video" muted loop playsinline autoplay controls preload="metadata"></video>
   <div class="ba" id="ba"></div>
-  <div class="ctaw"><a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+  <div class="ctaw"><a class="cta js-pedir" href="#reservar"></a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -164,9 +164,52 @@ td:last-child,th:last-child{font-weight:700;color:var(--acc)}
 
 <section><div class="wrap">
   <div class="glass oferta"><h2 id="ofTitulo"></h2><p class="sub" id="ofTexto"></p><div class="big grad" id="ofPrecio"></div><p class="sub" id="ofNota"></p>
-  <a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+  <a class="cta js-pedir" href="#reservar"></a></div>
 </div></section>
 
+<style>
+.res{padding:26px}
+.res .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.res .two{grid-template-columns:1fr}}
+.btn2{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:1rem;color:#fff;padding:16px 18px;border-radius:16px;text-decoration:none;text-align:center;display:block;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.btn2.wa{background:linear-gradient(135deg,var(--btn1),var(--btn2))}
+.pay{display:none;margin-top:20px}.pay.on{display:block}
+.pay h3{margin:18px 0 8px}
+.dato{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}
+.dato span{color:var(--mut);font-size:.85rem}.dato b{display:block;word-break:break-all}
+.dato button{border:1px solid var(--bd);background:var(--card);color:var(--txt);border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer}
+.monto{font-size:1.8rem;font-weight:800;margin:6px 0}
+.pay form{display:grid;gap:10px}
+.pay input,.pay textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--txt);font:inherit}
+.pay label{font-size:.85rem;color:var(--mut);font-weight:600}
+.err{color:#e11d48;font-weight:700;display:none}
+.ok{display:none;text-align:center;padding:18px;margin-top:14px}
+</style>
+<section id="reservar"><div class="wrap"><div class="glass res">
+  <h2 id="resTitulo"></h2><p class="sub" id="resTexto"></p>
+  <div class="two"><button type="button" class="btn2" id="btnPagar">💳 Pagar ahora por transferencia</button><a class="btn2 wa" id="btnConsulta" href="#" target="_blank" rel="noopener">💬 Prefiero consultar por WhatsApp</a></div>
+  <div class="pay" id="pay">
+    <h3>1️⃣ Transferí el monto</h3>
+    <div class="monto grad" id="payMonto"></div>
+    <div id="payDatos"></div>
+    <p class="sub" id="payNota" style="font-size:.9rem"></p>
+    <h3>2️⃣ Completá tus datos y subí el comprobante</h3>
+    <form id="form" novalidate>
+      <input name="nombre" placeholder="Nombre" autocomplete="given-name" required>
+      <input name="apellido" placeholder="Apellido" autocomplete="family-name" required>
+      <input name="ciudad" placeholder="Ciudad" autocomplete="address-level2" required>
+      <input name="direccion" placeholder="Dirección (calle y número / barrio)" autocomplete="street-address" required>
+      <textarea name="exacta" rows="2" placeholder="Dirección exacta y referencia (color de casa, cerca de…)" required></textarea>
+      <label>🧾 Foto o captura del comprobante</label>
+      <input type="file" name="comp" id="comprobante" accept="image/*,application/pdf" required>
+      <p class="err" id="err"></p>
+      <button class="btn2 wa" type="submit">📲 Enviar mi pedido por WhatsApp</button>
+    </form>
+    <div class="glass ok" id="ok"><b>✅ Se abrió WhatsApp con tus datos.</b><p class="sub" style="margin:8px 0 12px">Falta un paso: enviá también tu comprobante en el mismo chat.</p>
+      <button type="button" class="btn2" id="btnShare">📎 Enviar comprobante por WhatsApp</button>
+      <p class="sub" id="shareHelp" style="font-size:.85rem;margin-top:8px"></p></div>
+  </div>
+</div></div></section>
 <section><div class="wrap">
   <h2 id="confTitulo"></h2>
   <div class="grid" id="conf"></div>
@@ -195,7 +238,7 @@ td:last-child,th:last-child{font-weight:700;color:var(--acc)}
 
 <section><div class="wrap">
   <div class="glass cierre"><h2 id="cierreT"></h2><p class="sub" id="cierreD"></p>
-  <a class="cta js-pedir" href="#" target="_blank" rel="noopener"></a></div>
+  <a class="cta js-pedir" href="#reservar"></a></div>
 </div></section>
 </main>
 
@@ -212,7 +255,7 @@ footer{text-align:center;padding:30px 20px;color:var(--mut);font-size:.85rem}
 </style>
 <footer id="pie" style="padding-bottom:100px"></footer>
 
-<div class="bar"><div class="in glass"><div class="tx"><b id="barPrecio"></b><span id="barTxt"></span></div><a id="pedir" href="#" target="_blank" rel="noopener"></a></div></div>
+<div class="bar"><div class="in glass"><div class="tx"><b id="barPrecio"></b><span id="barTxt"></span></div><a id="pedir" href="#reservar"></a></div></div>
 <button class="edit glass" id="editBtn" type="button">📷 Galería</button>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <div class="lb" id="lb"><img alt=""></div>
@@ -261,12 +304,18 @@ function render(){
   if((P.testimonios||[]).length){$("#opiniones").style.display="";T("#testTitulo",P.testimoniosTitulo);$("#test").innerHTML=P.testimonios.map(t=>`<div class="glass card rv"><p>“${esc(t.t)}”</p><h3 style="margin-top:8px">${esc(t.n)}</h3></div>`).join("")}
   T("#pasosTitulo",P.pasosTitulo); $("#pasos").innerHTML=P.pasos.map(s=>`<div class="glass card rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
   T("#faqTitulo",P.faqTitulo); $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+  T("#resTitulo",P.reservaTitulo); T("#resTexto",P.reservaTexto);
+  T("#payMonto",fmt(P.precio)); T("#payNota",P.pago.nota);
+  const ds=P.pago.datos||[];
+  $("#payDatos").innerHTML=ds.map(d=>`<div class="dato"><div><span>${esc(d[0])}</span><b>${esc(d[1])}</b></div><button type="button" data-c="${esc(d[1])}">Copiar</button></div>`).join("");
+  $("#btnPagar").style.display=ds.length?"":"none";
+  $("#btnConsulta").href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
   T("#cierreT",P.cierreTitulo); T("#cierreD",P.cierreTexto);
   $("#pie").textContent="© "+new Date().getFullYear()+" "+P.marca+" · Paraguay";
   $("#barPrecio").textContent=fmt(P.precio); $("#barTxt").textContent="Envío gratis 48 hs";
   const href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
-  const a=$("#pedir"); a.textContent="💬 "+P.textoBoton; a.href=href;
-  document.querySelectorAll(".js-pedir").forEach(x=>{x.href=href;x.textContent="💬 "+P.textoBotonInline});
+  const a=$("#pedir"); a.textContent="💬 "+P.textoBoton; a.href="#reservar";
+  document.querySelectorAll(".js-pedir").forEach(x=>{x.href="#reservar";x.removeAttribute("target");x.textContent="💬 "+P.textoBotonInline});
   $("#editBtn").style.display=MODO_EDICION?"":"none";
   bind();
 }
@@ -286,6 +335,24 @@ $("#editBtn").addEventListener("click",()=>$("#file").click());
 $("#file").addEventListener("change",e=>{
   const files=[...e.target.files]; if(!files.length)return;
   Promise.all(files.map(f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)}))).then(urls=>{pool=urls;render()});
+});
+
+$("#btnPagar").addEventListener("click",()=>{$("#pay").classList.toggle("on");if($("#pay").classList.contains("on"))$("#pay").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#payDatos").addEventListener("click",e=>{const c=e.target.dataset.c;if(c==null)return;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(()=>{}).finally(()=>{e.target.textContent="¡Copiado!";setTimeout(()=>e.target.textContent="Copiar",1500)})});
+let compFile=null;
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),P=PRODUCTO,err=$("#err");
+  if(["nombre","apellido","ciudad","direccion","exacta"].some(n=>!v(n))||!f.comp.files[0]){err.textContent="Completá todos los datos y subí tu comprobante.";err.style.display="block";return}
+  err.style.display="none";compFile=f.comp.files[0];
+  const msg=`✅ *NUEVO PEDIDO · ${P.marca}*\n\n📦 *Producto:* ${P.nombre}\n💰 *Transferido:* ${fmt(P.precio)}\n🚚 *Envío:* Gratis exprés (48 hs máx.)\n\n👤 *Nombre:* ${v("nombre")}\n👤 *Apellido:* ${v("apellido")}\n🏙️ *Ciudad:* ${v("ciudad")}\n📍 *Dirección:* ${v("direccion")}\n🧭 *Dirección exacta:* ${v("exacta")}\n\n🧾 *Comprobante:* lo envío a continuación en este chat.`;
+  window.open("https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+  $("#ok").style.display="block";$("#ok").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#btnShare").addEventListener("click",()=>{
+  const help=$("#shareHelp");
+  if(compFile&&navigator.canShare&&navigator.canShare({files:[compFile]})){
+    navigator.share({files:[compFile],text:"Comprobante de pago - "+PRODUCTO.nombre}).catch(()=>{help.textContent="Si no se abrió, adjuntá la foto con el clip 📎 en el chat de WhatsApp."});
+  }else{help.textContent="Abrí el chat de WhatsApp y adjuntá tu comprobante con el clip 📎."}
 });
 
 if(SELECTOR_DEMO){
