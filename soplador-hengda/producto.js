@@ -1,7 +1,7 @@
 /* ====== producto.js: EDITÁ SOLO ESTE ARCHIVO PARA CAMBIAR DE PRODUCTO ====== */
 const PRODUCTO = {
   tema: "aurora",               // "aurora" | "dark" | "popular"
-  marca: "Nova Digital",
+  marca: "Nova Luxe",
   whatsapp: "595984723961",     // número con código de país, sin + ni espacios
   textoBoton: "Pedir por WhatsApp",
   textoBotonInline: "Quiero el mío por WhatsApp",
@@ -15,7 +15,7 @@ const PRODUCTO = {
   titulo: "Dejá de barrer: soplá hojas, polvo y agua en segundos",
   subtitulo: "Soplador inalámbrico HENGDA de 48V con 2 baterías intercambiables, cargador y estuche. Un solo equipo para el patio, el taller, el auto y la parrilla.",
   precio: 250000, precioAntes: 0,
-  chips: ["🚚 Envío a todo el país", "💵 Pagás al recibir", "💬 Atención por WhatsApp", "⚡ Stock limitado"],
+  chips: ["🚚 Envío GRATIS", "⚡ Entrega exprés en 48 hs máx.", "💳 Pago anticipado", "🔥 Pocas unidades"],
   banner: "soplador-limpieza.gif",
 
   /* 2) PROBLEMA */
@@ -77,23 +77,23 @@ const PRODUCTO = {
   /* 9) OFERTA */
   ofertaTitulo: "Tu kit completo hoy",
   ofertaTexto: "Soplador + 2 baterías + cargador + estuche",
-  ofertaNota: "Pagás al recibir en tu domicilio. Envío a todo el país. Stock limitado.",
+  ofertaNota: "🚚 Envío GRATIS · Entrega exprés en 48 hs máximo · Pago anticipado · Pocas unidades disponibles.",
 
   /* 10) CONFIANZA */
   confianzaTitulo: "Comprá con tranquilidad",
   confianza: [
-    {i:"💵", t:"Pagás al recibir", d:"Recibís tu pedido y recién ahí pagás."},
-    {i:"🚚", t:"Envío a todo el país", d:"Coordinamos la entrega por WhatsApp según tu ciudad."},
+    {i:"🔒", t:"Pago anticipado simple", d:"Te pasamos los datos de pago por WhatsApp y apartamos tu unidad."},
+    {i:"🚚", t:"Envío gratis y exprés", d:"No pagás el envío. Entrega en 48 hs máximo."},
     {i:"💬", t:"Te atendemos por WhatsApp", d:"Resolvemos tus dudas antes y después de la compra."},
-    {i:"🛡️", t:"Compra protegida", d:"Si llega con algún defecto de fábrica, lo resolvemos."}
+    {i:"🛡️", t:"Garantía por defecto de fábrica", d:"Cubierta según los Términos y Condiciones de Nova Luxe."}
   ],
 
   /* 11) PASOS */
   pasosTitulo: "Pedilo en 3 pasos",
   pasos: [
     {t:"Tocá el botón de pedido", d:"Se abre WhatsApp con tu pedido listo."},
-    {t:"Confirmá tus datos", d:"Nombre, ciudad y dirección de entrega."},
-    {t:"Recibí y pagá", d:"Te llega a tu puerta y pagás al recibir."}
+    {t:"Confirmá tus datos y pagá", d:"Nombre, ciudad y dirección; te pasamos los datos del pago anticipado."},
+    {t:"Recibilo en 48 hs", d:"Envío exprés gratis a tu puerta, máximo 48 hs."}
   ],
 
   /* 12) OPINIONES REALES (dejar [] hasta tener reales: la sección se oculta sola) */
@@ -109,15 +109,15 @@ const PRODUCTO = {
     {q:"¿Cuánto dura la batería?", a:"Depende del uso. Con 2 baterías podés cambiar de una a otra y seguir trabajando sin esperar la carga."},
     {q:"¿Cómo se carga?", a:"Con el cargador de pared incluido. Es práctico: cargás una batería mientras usás la otra."},
     {q:"¿Es pesado?", a:"Es portátil y se maneja con una sola mano."},
-    {q:"¿Cómo pago?", a:"Pagás al recibir el producto en tu domicilio."},
-    {q:"¿Llegan a mi ciudad?", a:"Hacemos envíos a todo el país. Escribinos por WhatsApp y coordinamos tu entrega."},
-    {q:"¿Tiene garantía?", a:"Sí, te respaldamos ante cualquier defecto de fábrica."},
-    {q:"¿Puedo pedir más de uno?", a:"Claro. Escribinos por WhatsApp y te armamos tu pedido."}
+    {q:"¿Cómo pago?", a:"El pago es anticipado, por la poca disponibilidad de unidades. Escribinos por WhatsApp y te pasamos los datos. El envío no tiene costo para vos."},
+    {q:"¿Cuánto tarda y cuánto cuesta el envío?", a:"El envío es gratis y exprés: máximo 48 hs de entrega. Confirmanos tu ciudad por WhatsApp."},
+    {q:"¿Tiene garantía?", a:"Sí, por defecto de fábrica, según los Términos y Condiciones de Nova Luxe."},
+    {q:"¿Puedo pedir más de uno?", a:"Consultanos la disponibilidad por WhatsApp: son pocas unidades."}
   ],
 
   /* 14) CIERRE */
   cierreTitulo: "Tu patio, tu taller y tu auto, siempre limpios",
-  cierreTexto: "Pedí tu kit completo hoy y recibilo en tu casa. Pagás al recibir.",
+  cierreTexto: "Quedan pocas unidades. Asegurá el tuyo hoy: envío gratis y entrega exprés en 48 hs máximo.",
 
   fotos: ["foto-producto.jpg","foto-estuche.jpg","foto-baterias.jpg","foto-detalle.jpg","uso-asado.jpg","uso-auto.jpg","uso-taller.jpg","uso-vereda.jpg","antes.jpg","despues.jpg"]
 };

@@ -263,7 +263,7 @@ function render(){
   T("#faqTitulo",P.faqTitulo); $("#faq-lista").innerHTML=P.faq.map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
   T("#cierreT",P.cierreTitulo); T("#cierreD",P.cierreTexto);
   $("#pie").textContent="© "+new Date().getFullYear()+" "+P.marca+" · Paraguay";
-  $("#barPrecio").textContent=fmt(P.precio); $("#barTxt").textContent="Pagás al recibir";
+  $("#barPrecio").textContent=fmt(P.precio); $("#barTxt").textContent="Envío gratis 48 hs";
   const href="https://wa.me/"+P.whatsapp+"?text="+encodeURIComponent(P.mensajeWsp.replace("{producto}",P.nombre));
   const a=$("#pedir"); a.textContent="💬 "+P.textoBoton; a.href=href;
   document.querySelectorAll(".js-pedir").forEach(x=>{x.href=href;x.textContent="💬 "+P.textoBotonInline});
