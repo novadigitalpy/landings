@@ -25,9 +25,9 @@ const PRODUCTO = {
   beneficios: [
     {i:"💆", t:"Nodos en forma de manos", d:"Presionan y amasan cuello, hombros y espalda con una sensación similar a un masaje manual.", f:1},
     {i:"🔥", t:"Calor profundo", d:"Una función de calor para acompañar el masaje y sentirlo aún más reconfortante.", f:5},
-    {i:"🎀", t:"Correa ajustable", d:"Se coloca y se ajusta fácil para que el masajeador quede donde lo necesitás.", f:3},
-    {i:"🛋️", t:"Usalo donde quieras", d:"En el sillón, en la cama o en tu escritorio. También lo podés apoyar y recostarte sobre él.", f:4},
-    {i:"🔘", t:"Control simple", d:"Botones fáciles de usar para encender y elegir la intensidad.", f:2}
+    {i:"🎀", t:"Correa ajustable", d:"Se coloca y se ajusta fácil para que el masajeador quede donde lo necesitás.", f:4},
+    {i:"🛋️", t:"Usalo donde quieras", d:"En el sillón, en la cama o en tu escritorio. También lo podés apoyar y recostarte sobre él.", f:2},
+    {i:"🔘", t:"Control simple", d:"Botones fáciles de usar para encender y elegir la intensidad.", f:3}
   ],
   usosTitulo: "Un solo masajeador, muchos usos",
   usos: ["🧍 Cuello", "💪 Hombros", "🔙 Espalda alta", "🦵 Piernas", "🏢 Después de la oficina", "🚗 Después de manejar", "🛋️ En el sillón", "🎁 Para regalar"],
@@ -73,7 +73,7 @@ const PRODUCTO = {
     {q:"¿Reemplaza una consulta médica?", a:"No. Es un producto de bienestar y relax; ante dolores persistentes consultá con un profesional de la salud."}
   ],
 
-  fotos: ["foto-producto.jpg","dolor-solucion-1.jpg","video-4.jpg","video-6.jpg","video-9.jpg","video-11.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg"]
+  fotos: ["foto-producto.jpg","dolor-solucion-1.jpg","dolor-solucion-2.jpg","dolor-solucion-3.jpg","video-9.jpg","video-6.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg"]
 };
 const MODO_EDICION = false;
 const SELECTOR_DEMO = false;
