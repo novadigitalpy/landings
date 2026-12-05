@@ -63,6 +63,8 @@ const PRODUCTO = {
   accionTexto: "El piso lleno de hojas, y después de pasar el soplador.",
   video: "soplador-limpieza.mp4",
   antesDespues: [8, 9],
+  antesDespuesSlider: [8, 9],
+  sinResenas: true,
 
   /* 7) COMPARATIVA */
   compTitulo: "Escoba o soplador: la diferencia",
