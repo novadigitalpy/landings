@@ -73,7 +73,7 @@ const PRODUCTO = {
     {q:"¿Reemplaza una consulta médica?", a:"No. Es un producto de bienestar y relax; ante dolores persistentes consultá con un profesional de la salud."}
   ],
 
-  fotos: ["foto-producto.jpg","video-1.jpg","video-4.jpg","video-6.jpg","video-9.jpg","video-11.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg"]
+  fotos: ["foto-producto.jpg","dolor-solucion-1.jpg","video-4.jpg","video-6.jpg","video-9.jpg","video-11.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg","foto-producto.jpg"]
 };
 const MODO_EDICION = false;
 const SELECTOR_DEMO = false;
