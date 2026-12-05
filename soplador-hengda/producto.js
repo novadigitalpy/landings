@@ -65,6 +65,7 @@ const PRODUCTO = {
   antesDespues: [8, 9],
   antesDespuesSlider: [8, 9],
   sinResenas: true,
+  baEtiquetas: ["ANTES · con hojas y suciedad","DESPUÉS · limpio en segundos"],
 
   /* 7) COMPARATIVA */
   compTitulo: "Escoba o soplador: la diferencia",
