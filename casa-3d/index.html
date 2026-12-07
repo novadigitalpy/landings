@@ -14,12 +14,6 @@ canvas#c.drag{cursor:grabbing}
 #top.open{display:flex}
 #bMenu{position:fixed;top:8px;left:8px;width:50px;height:50px;border-radius:12px;background:var(--panel);border:1px solid var(--line);z-index:8;font-size:24px;line-height:1;padding:0;backdrop-filter:blur(6px)}
 #bMenu.on{background:var(--acc);color:#1a1006}
-#dpad{position:fixed;right:12px;bottom:14px;width:170px;height:170px;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
-#dpad button{position:absolute;width:54px;height:54px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:22px;padding:0;touch-action:none;backdrop-filter:blur(6px)}
-#dpad button.p{background:var(--acc);color:#1a1006}
-#dpad .u{left:58px;top:0}#dpad .d{left:58px;top:116px}#dpad .l{left:0;top:58px}#dpad .r{left:116px;top:58px}
-#dpad .e{left:58px;top:58px;font-size:15px;font-weight:700;border-radius:50%}
-#dpad .sh{left:116px;top:0;font-size:13px;font-weight:700;width:54px;height:54px;background:#7a1f1f}
 #top .grp{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;pointer-events:auto;backdrop-filter:blur(6px)}
 #top .ttl{font-weight:600;padding:4px 6px}
 #top .ttl small{display:block;font-weight:400;color:var(--mut);font-size:11px}
@@ -39,8 +33,6 @@ button.on{background:var(--acc);color:#1a1006;font-weight:600}
 #hpb{height:100%;width:100%;background:#4cd37b}
 #spd{display:none;font-size:20px;font-weight:700;margin-top:4px;color:var(--acc)}
 #flash{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 40%,rgba(200,0,0,.9) 100%)}
-#bRun{position:fixed;left:10px;bottom:176px;width:72px;height:72px;border-radius:50%;background:var(--panel);border:1px solid var(--line);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:700;padding:0;backdrop-filter:blur(6px)}
-#bRun.p{background:var(--acc);color:#1a1006}
 #help{position:fixed;right:8px;bottom:8px;max-width:330px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;z-index:5;font-size:12px;color:var(--mut)}
 #help b{color:var(--ink)}
 #help kbd{background:rgba(255,255,255,.12);border-radius:4px;padding:0 5px;color:var(--ink)}
@@ -52,8 +44,35 @@ button.on{background:var(--acc);color:#1a1006;font-weight:600}
 #notes td.n,#notes th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ok{color:#7fe3a0}.warn{color:#ffcf6b}.bad{color:#ff8a80}
 #load{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;font-size:15px}
-@media (max-width:900px){#bRun{bottom:162px}#help{display:none}#hud{bottom:auto;top:8px;left:66px;transform:none;min-width:0;max-width:calc(100% - 252px);text-align:left;padding:6px 10px}#hud b{font-size:14px}#notes{inset:66px 8px 8px 8px;width:auto}}
-@media (hover:hover) and (pointer:fine){#dpad,#bRun{display:none}}
+@media (max-width:900px){#help{display:none}#hud{bottom:auto;top:8px;left:66px;transform:none;min-width:0;max-width:calc(100% - 252px);text-align:left;padding:6px 10px}#hud b{font-size:14px}#notes{inset:66px 8px 8px 8px;width:auto}}
+@media (hover:hover) and (pointer:fine){.ctl{display:none}}
+
+:root{--cs:54px;--co:1}
+.ctl{position:fixed;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;width:var(--cs);height:var(--cs);border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:calc(var(--cs)*.4);padding:0;opacity:var(--co);backdrop-filter:blur(6px);font-weight:700}
+.ctl.p{background:var(--acc);color:#1a1006}
+body:not(.riding) .rideOnly{display:none}
+body.riding .walkOnly{display:none}
+body.edit .ctl{display:block!important;outline:2px dashed var(--acc);cursor:move;opacity:1}
+#bU{right:calc(12px + var(--cs) + 4px);bottom:calc(14px + 2*(var(--cs) + 4px))}
+#bAct{right:calc(12px + var(--cs) + 4px);bottom:calc(14px + var(--cs) + 4px);border-radius:50%}
+#bD{right:calc(12px + var(--cs) + 4px);bottom:14px}
+#bL{right:calc(12px + 2*(var(--cs) + 4px));bottom:calc(14px + var(--cs) + 4px)}
+#bR{right:12px;bottom:calc(14px + var(--cs) + 4px)}
+#bHit{right:12px;bottom:calc(14px + 2*(var(--cs) + 4px));background:#7a1f1f;font-size:calc(var(--cs)*.25)}
+#bRun{left:10px;bottom:176px;width:calc(var(--cs)*1.3);height:calc(var(--cs)*1.3);border-radius:50%;font-size:calc(var(--cs)*.26)}
+body.riding #bAct{right:auto;left:calc(50% - var(--cs)*.8);bottom:14px;width:calc(var(--cs)*1.6);border-radius:14px;font-size:calc(var(--cs)*.3)}
+body.riding #bRun{bottom:calc(160px + var(--cs)*1.5 + 8px)}
+#rGas{right:12px;bottom:calc(14px + var(--cs)*1.5 + 12px);width:calc(var(--cs)*2);height:calc(var(--cs)*2);border-radius:50%;background:#1f6b3a;font-size:calc(var(--cs)*.3)}
+#rBrk{right:12px;bottom:14px;width:calc(var(--cs)*1.5);height:calc(var(--cs)*1.5);border-radius:50%;background:#7a1f1f;font-size:calc(var(--cs)*.26)}
+#rLeft,#rRight{bottom:160px;width:calc(var(--cs)*1.5);height:calc(var(--cs)*1.5);font-size:calc(var(--cs)*.6)}
+#rLeft{left:10px}#rRight{left:calc(10px + var(--cs)*1.5 + 8px)}
+#ctlPanel{position:fixed;left:8px;top:66px;width:min(300px,calc(100% - 16px));background:rgba(12,14,20,.97);border:1px solid var(--line);border-radius:12px;padding:12px;z-index:9;display:none;font-size:13px}
+#ctlPanel label{display:block;margin:8px 0;color:#c9d1de}
+#ctlPanel input[type=range]{width:100%}
+#ctlPanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#ctlPanel .row button{border:1px solid var(--line)}
+#editBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:10;display:none;gap:10px;align-items:center;background:var(--acc);color:#1a1006;border-radius:12px;padding:8px 12px;font-weight:600}
+#editBar button{background:#1a1006;color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -88,15 +107,23 @@ button.on{background:var(--acc);color:#1a1006;font-weight:600}
   <div class="grp" id="gTime">
     <button data-t="day">Día</button><button data-t="dusk" class="on">Atardecer</button><button data-t="night">Noche</button>
   </div>
-  <div class="grp"><button id="bNotes">Notas y medidas</button></div>
+  <div class="grp"><button id="bNotes">Notas y medidas</button><button id="bCtl">Controles ⚙</button></div>
 </div>
 <div id="hud"><b id="room">Exterior</b><span id="sub"></span></div>
 <div id="mapwrap"><canvas id="map" width="460" height="560"></canvas><button id="bMapRot" title="Mapa vertical / horizontal">⟳</button></div>
 <div id="hud2"><div id="hpbar"><div id="hpb"></div></div><span id="hpt"></span><div id="spd"></div></div>
 <div id="flash"></div>
 <div id="help"><b>Moto:</b> andá hasta la moto roja (botón «Moto» del menú) y apretá <kbd>E</kbd> para subir; <kbd>W</kbd> acelera, <kbd>S</kbd> frena, <kbd>A D</kbd> doblan, <kbd>Shift</kbd> turbo. <b>Palos:</b> <kbd>E</kbd> para agarrar, <kbd>F</kbd> / click para golpear zombis. <b>Cómo moverse:</b> arrastrá con el mouse para mirar · <kbd>W A S D</kbd> o flechas para caminar · <kbd>Shift</kbd> corre · <b>click</b> sobre una puerta o <kbd>E</kbd> para abrirla/cerrarla · en la vista aérea arrastrá para girar y usá la rueda para acercar.</div>
-<div id="dpad"><button class="u" data-k="KeyW">▲</button><button class="l" data-k="KeyA">◀</button><button class="e" id="bAct">E</button><button class="r" data-k="KeyD">▶</button><button class="d" data-k="KeyS">▼</button><button class="sh" id="bHit">Golpe</button></div>
-<button id="bRun" data-k="ShiftLeft">Correr</button>
+<button class="ctl walkOnly" id="bU" data-k="KeyW">▲</button><button class="ctl walkOnly" id="bL" data-k="KeyA">◀</button><button class="ctl" id="bAct">E</button><button class="ctl walkOnly" id="bR" data-k="KeyD">▶</button><button class="ctl walkOnly" id="bD" data-k="KeyS">▼</button><button class="ctl walkOnly" id="bHit">Golpe</button>
+<button class="ctl" id="bRun" data-k="ShiftLeft">Correr</button>
+<button class="ctl rideOnly" id="rGas" data-k="KeyW">ACELERAR</button><button class="ctl rideOnly" id="rBrk" data-k="KeyS">FRENO</button><button class="ctl rideOnly" id="rLeft" data-k="KeyA">◀</button><button class="ctl rideOnly" id="rRight" data-k="KeyD">▶</button>
+<div id="ctlPanel"><b>Controles</b>
+ <label>Tamaño de botones <input type="range" id="ctlSize" min="70" max="150" value="100"></label>
+ <label>Transparencia <input type="range" id="ctlOp" min="30" max="100" value="100"></label>
+ <label><input type="checkbox" id="ctlAuto"> Acelerador automático (moto)</label>
+ <div class="row"><button id="ctlEdit">Mover botones</button><button id="ctlMirror">Invertir lados</button><button id="ctlReset">Restablecer</button></div>
+</div>
+<div id="editBar"><span>Arrastrá los botones donde quieras</span><button id="editDone">Listo</button></div>
 <div id="notes"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -766,14 +793,14 @@ function updZ(z,dt){
 /* ---------- interacción, ataque y moto ---------- */
 function nearBike(){return Math.hypot(pl.x-B.x,pl.z-B.z)<2.4}
 function nearStick(){if(G.hasBat)return null;for(const s of STICKS)if(s.on&&Math.hypot(pl.x-s.x,pl.z-s.z)<2.0)return s;return null}
-function mount(){G.riding=true;G.v=0;rider.g.visible=true;pl.x=B.x;pl.z=B.z;pl.foot=B.foot;pl.h=B.h;pl.pitch=0;$('bRun').textContent='Turbo'}
-function stopRide(){G.riding=false;G.v=0;rider.g.visible=false;$('bRun').textContent='Correr'}
+function mount(){G.riding=true;G.v=0;rider.g.visible=true;pl.x=B.x;pl.z=B.z;pl.foot=B.foot;pl.h=B.h;pl.pitch=0;$('bRun').textContent='Turbo';$('bAct').textContent='Bajar';document.body.classList.add('riding')}
+function stopRide(){G.riding=false;G.v=0;rider.g.visible=false;$('bRun').textContent='Correr';$('bAct').textContent='E';document.body.classList.remove('riding')}
 function dismount(){if(!G.riding)return;const sx=Math.sin(B.h),sz=-Math.cos(B.h);pl.x=B.x+sx*1.1;pl.z=B.z+sz*1.1;pl.h=B.h;pl.foot=groundY(pl.x,pl.z,B.foot);stopRide()}
 function interact(){if(mode!=='walk')return;if(G.riding){dismount();return}if(nearBike()){mount();return}const s=nearStick();if(s){s.on=false;s.g.visible=false;G.hasBat=true;return}toggleNearest()}
 function attack(){if(mode!=='walk'||G.riding||G.hitCd>0)return;G.hitCd=.45;G.swing=1;const dmg=G.hasBat?1:.25,fx=Math.cos(pl.h),fz=Math.sin(pl.h);
   for(const z of ZOMBIES){if(z.dead)continue;const dx=z.g.position.x-pl.x,dz=z.g.position.z-pl.z,d=Math.hypot(dx,dz);if(d<2.4&&(dx*fx+dz*fz)/Math.max(d,.01)>.35)hitZ(z,dmg,fx,fz)}}
 function stepBike(dt){
-  const up=keys.KeyW||keys.ArrowUp,dn=keys.KeyS||keys.ArrowDown,turbo=keys.ShiftLeft||keys.ShiftRight,st=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  const dn=keys.KeyS||keys.ArrowDown,up=keys.KeyW||keys.ArrowUp||(G.auto&&!dn),turbo=keys.ShiftLeft||keys.ShiftRight,st=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
   const vmax=turbo?24:16;
   if(up)G.v+=(G.v<vmax?9:0)*dt;else if(dn)G.v-=(G.v>0?15:5)*dt;else G.v-=Math.sign(G.v)*Math.min(Math.abs(G.v),3.5*dt);
   G.v=Math.max(-3.5,Math.min(vmax,G.v));
@@ -799,6 +826,29 @@ function updGame(dt){
   $('spd').style.display=G.riding?'block':'none';if(G.riding)$('spd').textContent=Math.round(Math.abs(G.v)*3.6)+' km/h';
 }
 setTime(document.querySelector('#gTime .on').dataset.t);
+
+
+/* ================= CONTROLES PERSONALIZABLES ================= */
+const CS={size:100,op:100,auto:false,pos:{}};
+const CKEY='casa3d_ctl';
+try{const sv=JSON.parse(localStorage.getItem(CKEY)||'null');if(sv)Object.assign(CS,sv)}catch(_){}
+function saveCS(){try{localStorage.setItem(CKEY,JSON.stringify(CS))}catch(_){}}
+function applyCS(){document.documentElement.style.setProperty('--cs',(54*CS.size/100)+'px');document.documentElement.style.setProperty('--co',CS.op/100);G.auto=!!CS.auto;
+  document.querySelectorAll('.ctl').forEach(el=>{const p=CS.pos[el.id];if(p){el.style.left=(p.l*100)+'%';el.style.top=(p.t*100)+'%';el.style.right='auto';el.style.bottom='auto'}else{el.style.left=el.style.top=el.style.right=el.style.bottom=''}});
+  $('ctlSize').value=CS.size;$('ctlOp').value=CS.op;$('ctlAuto').checked=!!CS.auto}
+let EDIT=false,dragEl=null,dox=0,doy=0;
+function setEdit(on){EDIT=on;document.body.classList.toggle('edit',on);$('editBar').style.display=on?'flex':'none';if(on){$('ctlPanel').style.display='none';closeMenu();$('top').classList.remove('open');$('bMenu').classList.remove('on');$('bMenu').textContent='☰'}else saveCS()}
+document.addEventListener('pointerdown',e=>{if(!EDIT)return;const el=e.target.closest&&e.target.closest('.ctl');if(!el)return;e.preventDefault();e.stopPropagation();dragEl=el;const r=el.getBoundingClientRect();dox=e.clientX-r.left;doy=e.clientY-r.top;try{el.setPointerCapture(e.pointerId)}catch(_){}},true);
+document.addEventListener('pointermove',e=>{if(!EDIT||!dragEl)return;const r=dragEl.getBoundingClientRect();const l=Math.max(0,Math.min(innerWidth-r.width,e.clientX-dox)),t=Math.max(0,Math.min(innerHeight-r.height,e.clientY-doy));dragEl.style.left=l+'px';dragEl.style.top=t+'px';dragEl.style.right='auto';dragEl.style.bottom='auto';CS.pos[dragEl.id]={l:l/innerWidth,t:t/innerHeight}},true);
+document.addEventListener('pointerup',()=>{dragEl=null},true);
+$('bCtl').onclick=()=>{const p=$('ctlPanel');p.style.display=p.style.display==='block'?'none':'block'};
+$('ctlSize').oninput=e=>{CS.size=+e.target.value;applyCS();saveCS()};
+$('ctlOp').oninput=e=>{CS.op=+e.target.value;applyCS();saveCS()};
+$('ctlAuto').onchange=e=>{CS.auto=e.target.checked;applyCS();saveCS()};
+$('ctlEdit').onclick=()=>setEdit(true);$('editDone').onclick=()=>setEdit(false);
+$('ctlMirror').onclick=()=>{setEdit(true);document.querySelectorAll('.ctl').forEach(el=>{const r=el.getBoundingClientRect(),l=innerWidth-r.right;CS.pos[el.id]={l:l/innerWidth,t:r.top/innerHeight}});applyCS();saveCS()};
+$('ctlReset').onclick=()=>{CS.size=100;CS.op=100;CS.auto=false;CS.pos={};applyCS();saveCS()};
+applyCS();
 
 go('ext');
 $('load').style.display='none';
