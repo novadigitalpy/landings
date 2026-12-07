@@ -55,13 +55,14 @@ button.on{background:var(--acc);color:#1a1006;font-weight:600}
 <div id="hint"></div>
 <button id="bMenu" aria-label="Menú">☰</button>
 <div id="top">
-  <div class="ttl">Residencia Dani y Marcio<small>Modelo 3D según planos C.A · Arq. J. S. Barbosa</small></div>
+  <div class="ttl">Residencia Dani y Marcio<small>Casa según planos C.A · pueblo generado</small></div>
   <div class="grp" id="gView">
     <button data-v="ext">Entrada</button>
     <button data-v="pb">Planta baja</button>
     <button data-v="pa">Planta alta</button>
     <button data-v="air">Vista aérea</button>
     <button data-v="back">Jardín trasero</button>
+    <button data-v="town">Pueblo completo</button><button data-v="dull">Dullios</button><button data-v="bek">Beker</button>
   </div>
   <div class="grp" id="gPlan">
     <button data-v="planPB">Corte PB</button>
@@ -71,6 +72,7 @@ button.on{background:var(--acc);color:#1a1006;font-weight:600}
     <button id="bRoof" class="on">Techo</button>
     <button id="bLab">Etiquetas</button>
     <button id="bFurn" class="on">Muebles</button>
+    <button id="bNpc" class="on">Personas</button>
     <button id="bPtr" title="Mouse capturado (Esc para salir)">Mouse libre</button>
   </div>
   <div class="grp" id="gTime">
@@ -96,7 +98,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=R.PCFSoftShadowMap;
 renderer.outputEncoding=R.sRGBEncoding; renderer.toneMapping=R.ACESFilmicToneMapping;
 const scene=new R.Scene();
-const camera=new R.PerspectiveCamera(70,1,0.05,600);
+const camera=new R.PerspectiveCamera(70,1,0.1,2500);
 camera.rotation.order='YXZ';
 
 /* ---------- texturas procedurales (sólo ambientación; el plano no define acabados) ---------- */
@@ -273,7 +275,7 @@ flr(395,1010,450,1025,F0,TX.tile,1.2,gMain);
 flr(160,395,825,1040,F0,TX.tile,1.2,gMain);             // despensa
 flr(925,1345,825,1040,0.25,TX.tile,1.2,gMain);          // lavandería
 flr(895,1240,15,190,0.25,TX.tile,1.2,gMain);            // lavabo / circulación
-flr(175,380,465,825,0.20,TX.stone,3,gMain);           // hall externo
+flr(175,380,465,825,0.20,TX.stone,1,gMain);           // hall externo
 flr(0,175,180,830,0.10,TX.pave,1.2,gMain);              // calzada + pasos
 flr(-120,0,-100,1350,0.10,TX.pave,1.2,gMain);           // vereda
 flr(1010,1330,190,825,0.20,TX.deck,1.0,gMain);          // varanda trasera (deck)
@@ -281,8 +283,7 @@ flr(1240,1330,0,190,0.20,TX.deck,1.0,gMain);
 flr(835,1330,1040,1185,0.20,TX.deck,1.0,gMain);         // varanda superior
 // zócalos de pasos
 box(80,85,465,830,0,.10,M.conc,gMain);
-const ground=new R.Mesh(new R.PlaneGeometry(6000*S,6000*S),tm(TX.grass,6000*S/6,6000*S/6,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(1200*S,-0.001,-600*S);ground.receiveShadow=true;gMain.add(ground);walk.push(ground);
-flr(-1300,-120,-300,1500,0.0,TX.asph,2,gMain);          // calle
+const ground=new R.Mesh(new R.PlaneGeometry(900,900),tm(TX.grass,150,150,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(80,-0.001,-60);ground.receiveShadow=true;gMain.add(ground);walk.push(ground);
 /* muros medianeros del lote 12,50 m */
 wall('x',0,15,1240,2300,0,2.4,[],gMain,W1); wall('x',1250,1265,0,2300,0,2.4,[],gMain,W1); wall('w',2300,2315,0,1265,0,2.4,[],gMain,W1);
 wall('x',1250,1265,-0,1,0,0.01,[],gMain,W1);
@@ -291,8 +292,8 @@ wall('x',1250,1265,-0,1,0,0.01,[],gMain,W1);
 const clad=(x0,x1,w0,w1,y0,y1,tex,tile,g)=>{const dx=(x1-x0)*S,dz=(w1-w0)*S,dy=y1-y0;if(dx<=0||dz<=0||dy<=0)return;const m=tm(tex,Math.max(dx,dz)/tile,dy/tile,{roughness:.8});const me=new R.Mesh(new R.BoxGeometry(dx,dy,dz),m);me.position.set((x0+x1)/2*S,(y0+y1)/2,-(w0+w1)/2*S);me.castShadow=true;me.receiveShadow=true;g.add(me)};
 clad(126,130,190,465,3.8,6.8,TX.wood,1.2,gPA); clad(126,130,15,35,3.8,6.8,TX.wood,1.2,gPA);
 clad(378,380,465,505,3.8,6.8,TX.wood,1.2,gPA); clad(378,380,765,830,3.8,6.8,TX.wood,1.2,gPA); clad(378,380,505,765,6.4,6.8,TX.wood,1.2,gPA);
-clad(130,380,463,465,F0,3.8,TX.stone,3,gMain); clad(160,380,825,827,F0,3.8,TX.stone,3,gMain);
-clad(378,380,465,520,F0,3.8,TX.stone,3,gMain); clad(378,380,780,825,F0,3.8,TX.stone,3,gMain); clad(378,380,520,780,2.9,3.8,TX.stone,3,gMain);
+clad(130,380,463,465,F0,3.8,TX.stone,1,gMain); clad(160,380,825,827,F0,3.8,TX.stone,1,gMain);
+clad(378,380,465,520,F0,3.8,TX.stone,1,gMain); clad(378,380,780,825,F0,3.8,TX.stone,1,gMain); clad(378,380,520,780,2.9,3.8,TX.stone,1,gMain);
 for(let i=0;i<4;i++)box(162,182,880+i*60,900+i*60,F1,CEIL,M.wood,gPA,{cast:true});   // aletas verticales (2 x 4 x 20 cm del plano PA)
 
 /* --- Mobiliario dibujado en las plantas (cajas simples; sólo para lectura de escala) --- */
@@ -325,6 +326,126 @@ const SKY={day:{bg:0xbad9f3,fog:0xc9def0,hemi:[0xdcecff,0x7d7a6c,.85],sun:[0xfff
 function setTime(k){const s=SKY[k];scene.background=new R.Color(s.bg);scene.fog=new R.Fog(s.fog,35,160);hemi.color.setHex(s.hemi[0]);hemi.groundColor.setHex(s.hemi[1]);hemi.intensity=s.hemi[2];sun.color.setHex(s.sun[0]);sun.intensity=s.sun[1];plights.forEach(l=>l.intensity=s.pl);renderer.toneMappingExposure=s.exp;
   document.querySelectorAll('#gTime button').forEach(b=>b.classList.toggle('on',b.dataset.t===k))}
 setTime('dusk');
+/* ================= PUEBLO (generado al azar; NO viene de los planos) ================= */
+const gVill=new R.Group(), gNpc=new R.Group(); scene.add(gVill,gNpc);
+let vs=20260; const vr=()=>{vs=(vs*16807)%2147483647;return vs/2147483647}; const vpick=a=>a[Math.floor(vr()*a.length)];
+TX.road=cv(64,64,(g,w,h)=>{g.fillStyle='#3b3c40';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=`rgba(255,255,255,${vr()*.07})`;g.fillRect(vr()*w,vr()*h,1,1)}g.fillStyle='#e7dfb8';g.fillRect(31,6,2,26)});
+Object.assign(M,{side:mat(0xcdc3b2,.95),dullW:mat(0xf4efe4,.9),dullR:mat(0xd9d4c8,.9),red:mat(0xc8262b,.7),bek:mat(0x8d949b,.85),bekB:mat(0xc23b22,.7),
+  zinc:mat(0xb9bec4,.4,.6,{side:R.DoubleSide}),shelf:mat(0xe9e6df,.7),fridge:mat(0xbfe3ee,.4),belt:mat(0x26282c,.6),benchW:mat(0x9a6b3f,.8),tire:mat(0x1c1d20,.9)});
+
+function vbox(x0,x1,z0,z1,y0,y1,m,g,o={}){const me=new R.Mesh(new R.BoxGeometry(x1-x0,y1-y0,z1-z0),m);me.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);me.receiveShadow=true;(g||gVill).add(me);if(o.walk)walk.push(me);if(o.col)cols.push({x0,x1,z0,z1,y0,y1,on:true,g:g||gVill});return me}
+function road(cx,cz,len,ns,wd=11.8){const me=new R.Mesh(new R.PlaneGeometry(wd,len),tm(TX.road,1,len/8,{roughness:.95}));me.rotation.order='YXZ';me.rotation.x=-Math.PI/2;if(!ns)me.rotation.y=Math.PI/2;me.position.set(cx,ns?.004:.005,cz);me.receiveShadow=true;gVill.add(me)}
+function hway(x0,z0,x1,z1,wd){const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz);const me=new R.Mesh(new R.PlaneGeometry(wd,L),tm(TX.road,1,L/8,{roughness:.95}));me.rotation.order='YXZ';me.rotation.x=-Math.PI/2;me.rotation.y=Math.atan2(-dx,-dz);me.position.set((x0+x1)/2,.003,(z0+z1)/2);gVill.add(me)}
+function sign(txt,sub,w,h,cx,cy,cz,face,bg,fg,acc){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=acc;g.fillRect(0,c.height-14,c.width,14);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';let fs=Math.floor(c.height*(sub?.5:.6));g.font='800 '+fs+'px system-ui,Arial';while(g.measureText(txt).width>c.width*.92&&fs>10){fs-=4;g.font='800 '+fs+'px system-ui,Arial'}g.fillText(txt,c.width/2,c.height*(sub?.38:.5));if(sub){g.font='600 '+Math.floor(c.height*.2)+'px system-ui,Arial';g.fillText(sub,c.width/2,c.height*.78)}const t=new R.CanvasTexture(c);t.encoding=R.sRGBEncoding;t.anisotropy=4;const me=new R.Mesh(new R.PlaneGeometry(w,h),new R.MeshBasicMaterial({map:t}));me.position.set(cx,cy,cz);me.rotation.y=face;gVill.add(me);return me}
+
+/* grilla: calles y manzanas (lotes de 12,65 x 23 m como el lote de la casa) */
+const PX=60.2,PZ=77.45,BW=46,BH=63.25,LW=12.65;
+const blocks=[];for(let c=-1;c<=2;c++)for(let r=-1;r<=2;r++){const x0=PX*c,z1=12.65-PZ*r;blocks.push({c,r,x0,x1:x0+BW,z1,z0:z1-BH})}
+for(let c=-1;c<=3;c++)road(PX*c-7.1,-57.7,321.6,true);
+for(let r=-1;r<=3;r++)road(53,12.65-PZ*r+7.1,256,false);
+for(const b of blocks){const t=1.2,h=.09;
+  vbox(b.x0-t,b.x1+t,b.z1,b.z1+t,0,h,M.side,gVill,{walk:true});vbox(b.x0-t,b.x1+t,b.z0-t,b.z0,0,h,M.side,gVill,{walk:true});
+  vbox(b.x0-t,b.x0,b.z0,b.z1,0,h,M.side,gVill,{walk:true});vbox(b.x1,b.x1+t,b.z0,b.z1,0,h,M.side,gVill,{walk:true})}
+/* ruta PY18 (diagonal al costado del pueblo y curva hacia el este) */
+hway(-150,100,-75,-270,10);hway(-75,-270,260,-285,10);
+{const cc=new R.Mesh(new R.CircleGeometry(5,20),tm(TX.road,1,1.2,{roughness:.95}));cc.rotation.x=-Math.PI/2;cc.position.set(-75,.0035,-270);gVill.add(cc)}
+vbox(-64.4,-64.2,-262.5,-262.3,0,3.4,M.metal);vbox(-61.4,-61.2,-262.5,-262.3,0,3.4,M.metal);sign('PY18','Ruta 18 · Kressburgo',3.4,1.3,-62.8,3.2,-262.4,Math.PI,'#1f6b3a','#ffffff','#ffffff');
+
+/* casas simples de 1 planta (aleatorias) */
+const wallCols=['#f2e8d5','#e9d4a8','#d9e8f0','#f0d6c4','#cfe3cf','#f5f0e6','#e8c9a0','#d8d2e8','#f3d9d9'],roofCols=['#a8452f','#8a3b2a','#6f6f74','#b5573a','#505357','#9a4a2b'];
+const HW=[],HR=[],HD=[],trees=[];
+const special=(c,r,row,k)=>(c===0&&r===0&&row===0&&k>=1&&k<=3)||(c===-1&&r===0&&row===1&&(k===2||k===3));
+for(const b of blocks)for(let row=0;row<2;row++)for(let k=0;k<5;k++){
+  if(special(b.c,b.r,row,k))continue;
+  const zt=b.z1-LW*k,zc=zt-LW/2,front=row===0?b.x0:b.x1,sg=row===0?1:-1;
+  if(vr()<.14){const n=1+Math.floor(vr()*3);for(let i=0;i<n;i++)trees.push({x:front+sg*(3+vr()*16),z:zt-1.5-vr()*(LW-3),s:.8+vr()*.7});continue}
+  const w=7+vr()*2.6,d=7+vr()*3,h=2.7+vr()*.3,sb=3+vr()*2.2,rh=1.4+vr()*.5;
+  const cx=front+sg*(sb+d/2),cz=zc+(vr()-.5)*(LW-w-1.6),fx=cx-sg*d/2;
+  HW.push({x:cx,y:h/2,z:cz,sx:d,sy:h,sz:w,col:vpick(wallCols)});
+  HR.push({x:cx,y:h+rh/2,z:cz,sx:d+.9,sy:rh,sz:w+.9,col:vpick(roofCols)});
+  HD.push({x:fx-sg*.04,y:1.02,z:cz-w*.22,sx:.1,sy:2.05,sz:1.0,t:0});
+  HD.push({x:fx-sg*.04,y:1.5,z:cz+w*.2,sx:.1,sy:1.0,sz:1.5,t:1});
+  HD.push({x:cx,y:1.5,z:cz+w/2+.04,sx:1.4,sy:.9,sz:.1,t:1});HD.push({x:cx,y:1.5,z:cz-w/2-.04,sx:1.4,sy:.9,sz:.1,t:1});
+  cols.push({x0:cx-d/2,x1:cx+d/2,z0:cz-w/2,z1:cz+w/2,y0:0,y1:h+1,on:true,g:gVill});
+  if(vr()<.8)trees.push({x:front+sg*(1.6+vr()*1.2),z:zt-1.5-vr()*(LW-3),s:.7+vr()*.6});
+  if(vr()<.6)trees.push({x:front+sg*(sb+d+2.5+vr()*4),z:zt-1.5-vr()*(LW-3),s:.8+vr()*.7});
+}
+function inst(geo,m,items){const im=new R.InstancedMesh(geo,m,items.length);const o=new R.Object3D();items.forEach((it,i)=>{o.position.set(it.x,it.y,it.z);o.scale.set(it.sx,it.sy,it.sz);o.rotation.set(0,0,0);o.updateMatrix();im.setMatrixAt(i,o.matrix);if(it.col)im.setColorAt(i,new R.Color(it.col))});im.frustumCulled=false;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;gVill.add(im);return im}
+const unitB=new R.BoxGeometry(1,1,1),roofG=new R.ConeGeometry(.7071,1,4);roofG.rotateY(Math.PI/4);
+const WH=new R.MeshStandardMaterial({color:0xffffff,roughness:.92});
+inst(unitB,WH,HW);inst(roofG,new R.MeshStandardMaterial({color:0xffffff,roughness:.85}),HR);
+inst(unitB,mat(0x6b4a32,.7),HD.filter(q=>q.t===0));inst(unitB,mat(0x2c4a63,.3,.2),HD.filter(q=>q.t===1));
+const trunkG=new R.CylinderGeometry(.15,.2,1,6),leafG=new R.SphereGeometry(1,8,6);
+const greens=['#3f7a2e','#4e8c35','#35692a','#5a9a3c','#2f5f28'];
+trees.forEach(t=>{t.col=vpick(greens);cols.push({x0:t.x-.25,x1:t.x+.25,z0:t.z-.25,z1:t.z+.25,y0:0,y1:3,on:true,g:gVill})});
+inst(trunkG,mat(0x6b4a2b,.9),trees.map(t=>({x:t.x,y:1.1*t.s,z:t.z,sx:t.s,sy:2.2*t.s,sz:t.s})));
+inst(leafG,WH,trees.map(t=>({x:t.x,y:2.9*t.s,z:t.z,sx:1.5*t.s,sy:1.3*t.s,sz:1.5*t.s,col:t.col})));
+
+/* ---------- Supermercado DULLIOS (al lado de la casa; interior ficticio, sin plano) ---------- */
+{
+  const g=gVill;
+  flr(300,2000,1300,3700,.12,TX.tile,1.2,g);
+  wall('w',300,320,1300,3700,0,4.6,[WN(1350,2150,.12,3.2,3),OP(2250,2750,.12,2.8),WN(2850,3650,.12,3.2,3)],g,M.dullW);
+  wall('w',1980,2000,1300,3700,0,4.6,[D(2000,2100,.12,2.3,'a0',-1,'Puerta trasera Dullios')],g,M.dullW);
+  wall('x',1300,1320,300,2000,0,4.6,[WN(700,1300,1.0,2.6,2)],g,M.dullW);
+  wall('x',3680,3700,300,2000,0,4.6,[WN(700,1300,1.0,2.6,2)],g,M.dullW);
+  box(300,2000,1300,3700,4.6,4.8,M.dullR,g,{col:false});
+  box(300,2000,1300,1320,4.8,5.3,M.dullW,g);box(300,2000,3680,3700,4.8,5.3,M.dullW,g);box(300,320,1300,3700,4.8,5.3,M.dullW,g);box(1980,2000,1300,3700,4.8,5.3,M.dullW,g);
+  box(180,300,2200,2800,3.2,3.34,M.red,g);                       // alero de la entrada
+  box(300,320,1300,3700,3.3,4.6,M.red,g,{col:false});            // franja del cartel
+  sign('DULLIOS','SUPERMERCADO',11,1.15,2.93,3.95,-25,-Math.PI/2,'#c8262b','#ffffff','#ffd23f');
+  sign('DULLIOS','',5,.9,19.9,3.9,-25,Math.PI/2,'#c8262b','#ffffff','#ffd23f');
+  const pc=['#e63946','#f4a261','#2a9d8f','#e9c46a','#457b9d','#8ecae6','#9b5de5','#f15bb5'];
+  for(let i=0;i<6;i++){const X=650+i*220;for(const [a,b] of [[1450,2200],[2800,3500]]){box(X-25,X+25,a,b,.12,1.0,M.shelf,g,{col:true});for(let w=a+10;w<b-70;w+=85)box(X-20,X+20,w,w+75,1.0,1.0+.25+vr()*.2,mat(vpick(pc),.6),g)}}
+  box(1850,1980,1400,3600,.12,2.1,M.fridge,g,{col:true});
+  for(const [a,b] of [[1400,1750],[1850,2200],[2800,3150],[3250,3600]]){box(400,520,a,b,.12,.95,M.shelf,g,{col:true});box(405,515,a+20,b-20,.95,1.0,M.belt,g)}
+  const L1=new R.PointLight(0xfff0d0,0,13,1.3);L1.position.set(9,3.8,-20);const L2=L1.clone();L2.position.set(9,3.8,-31);scene.add(L1,L2);plights.push(L1,L2);
+}
+/* ---------- Taller AUTOELÉCTRICA BEKER (enfrente; interior ficticio, sin plano) ---------- */
+{
+  const g=gVill;
+  flr(-3500,-1650,1300,3700,.04,TX.pave,2,g);
+  wall('w',-1700,-1680,1300,3700,0,6,[OP(1450,1950,.04,3.6),OP(2250,2750,.04,3.6),OP(3050,3550,.04,3.6)],g,M.bek);
+  wall('w',-3500,-3480,1300,3700,0,6,[D(2400,2490,.04,2.2,'a0',1,'Puerta trasera taller')],g,M.bek);
+  wall('x',1300,1320,-3500,-1650,0,6,[WN(-3200,-2600,2.0,3.2,2)],g,M.bek);
+  wall('x',3680,3700,-3500,-1650,0,6,[WN(-3200,-2600,2.0,3.2,2)],g,M.bek);
+  box(-1700,-1680,1300,3700,4.0,5.2,M.bekB,g,{col:false});
+  const hw=9.9,Lz=24.6,sh=new R.Shape();sh.moveTo(-hw,0);sh.lineTo(hw,0);sh.lineTo(0,1.9);sh.lineTo(-hw,0);
+  const roof=new R.Mesh(new R.ExtrudeGeometry(sh,{depth:Lz,bevelEnabled:false}),M.zinc);roof.position.set(-26.1,6,-37.3);roof.castShadow=true;g.add(roof);
+  sign('AUTOELÉCTRICA BEKER','Diagnóstico · Baterías · Alternadores · Arranques',12,1.35,-16.78,4.6,-25,Math.PI/2,'#161a1f','#ffffff','#ff9d00');
+  const car=(xc,wc,col,y0=0)=>{const m=mat(col,.35,.3);box(xc-215,xc+215,wc-90,wc+90,y0+.28,y0+.9,m,g,{col:true});box(xc-110,xc+110,wc-80,wc+80,y0+.9,y0+1.45,mat(0x9fc4d6,.2,.1),g);for(const sx of[-140,140])for(const sz of[-92,92])box(xc+sx-30,xc+sx+30,wc+sz-12,wc+sz+12,y0,y0+.55,M.tire,g)};
+  car(-2500,1700,0xc0392b);car(-2500,3300,0x34607f);
+  for(const sw of[2300,2700])box(-2540,-2500,sw-8,sw+8,.04,2.2,M.metal,g,{col:true});box(-2560,-2440,2290,2710,1.7,1.8,M.metal,g);car(-2500,2500,0xe8e8e8,1.8);
+  box(-3450,-3330,1450,3550,.04,.9,M.benchW,g,{col:true});for(let i=0;i<4;i++)box(-3330,-3230,1500+i*480,1500+i*480+260,.04,1.2,M.bekB,g,{col:true});
+  for(const [x,w] of [[-3400,1400],[-3400,3600],[-1800,1380]]){for(let k=0;k<3;k++)box(x-35,x+35,w-35,w+35,.04+k*.25,.04+(k+1)*.25,M.tire,g,{col:true})}
+  for(let i=0;i<5;i++)box(-3300+i*300,-3200+i*300,1320,1400,.04,1.8,M.shelf,g,{col:true});
+  const L3=new R.PointLight(0xfff0d0,0,15,1.3);L3.position.set(-26,5,-25);scene.add(L3);plights.push(L3);
+}
+function vname(){const x=pl.x,z=pl.z;if(x>3&&x<20&&z<-13&&z>-37)return 'Supermercado Dullios';if(x<-17&&x>-35&&z<-13&&z>-37)return 'Autoeléctrica Beker';for(let c=-1;c<=3;c++)if(x>PX*c-13&&x<PX*c-1.2&&z>-218&&z<103)return 'Calle';return ''}
+
+/* ---------- personas estilo Minecraft (NPC) ---------- */
+const NPCS=[];
+function faceTex(skin,hair){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const P=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x*8,y*8,w*8,h*8)};P(0,0,8,8,skin);P(0,0,8,2,hair);P(0,2,1,2,hair);P(7,2,1,2,hair);P(1,4,2,1,'#ffffff');P(5,4,2,1,'#ffffff');P(2,4,1,1,'#2b3a8c');P(5,4,1,1,'#2b3a8c');P(3,6,2,1,'#7a3b2a');const t=new R.CanvasTexture(c);t.magFilter=t.minFilter=R.NearestFilter;t.encoding=R.sRGBEncoding;return t}
+function mkNPC(shirt,pants,hair,skin,wps,y,sp,start){
+  const g=new R.Group(),sk=mat(skin,.9),sh=mat(shirt,.9),pa=mat(pants,.9),ha=mat(hair,.9);
+  const head=new R.Mesh(new R.BoxGeometry(.5,.5,.5),[sk,sk,ha,sk,new R.MeshStandardMaterial({map:faceTex(skin,hair),roughness:.9}),ha]);head.position.y=1.75;
+  const torso=new R.Mesh(new R.BoxGeometry(.5,.75,.25),sh);torso.position.y=1.125;
+  const limb=(m,x,yy)=>{const p=new R.Group();p.position.set(x,yy,0);const me=new R.Mesh(new R.BoxGeometry(.25,.75,.25),m);me.position.y=-.375;p.add(me);g.add(p);return p};
+  const n={g,armL:limb(sh,-.375,1.5),armR:limb(sh,.375,1.5),legL:limb(pa,-.125,.75),legR:limb(pa,.125,.75),wps,i:start%wps.length,sp,ph:vr()*6};
+  g.add(head,torso);g.scale.setScalar(.92);g.position.set(wps[n.i][0],y,wps[n.i][1]);gNpc.add(g);NPCS.push(n);
+}
+function updNPC(n,dt){const w=n.wps[n.i],dx=w[0]-n.g.position.x,dz=w[1]-n.g.position.z,d=Math.hypot(dx,dz);if(d<.25){n.i=(n.i+1)%n.wps.length;return}
+  const st=Math.min(d,n.sp*dt);n.g.position.x+=dx/d*st;n.g.position.z+=dz/d*st;let da=Math.atan2(dx,dz)-n.g.rotation.y;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;n.g.rotation.y+=da*Math.min(1,dt*8);
+  n.ph+=dt*n.sp*4.2;const s=Math.sin(n.ph)*.7;n.armL.rotation.x=s;n.armR.rotation.x=-s;n.legL.rotation.x=-s;n.legR.rotation.x=s}
+{
+  const SH=['#c0392b','#2980b9','#27ae60','#f1c40f','#8e44ad','#e67e22','#ecf0f1','#16a085','#d35400','#34495e'],PA=['#2c3e50','#34495e','#4a4a4a','#3b5b92','#5d4037'],HA=['#2b1b0e','#4a2f1a','#111111','#a5632a','#d8b45a'],SK=['#e0ac84','#c68642','#f1c27d','#8d5524','#ffdbac'];
+  const rings=[[0,0],[0,0],[0,0],[-1,0],[-1,0],[0,1],[1,0],[-1,-1]];
+  rings.forEach(([c,r],i)=>{const b=blocks.find(q=>q.c===c&&q.r===r),o=(vr()-.5)*.5;let w=[[b.x0-.6+o,b.z1+.6+o],[b.x1+.6+o,b.z1+.6+o],[b.x1+.6+o,b.z0-.6+o],[b.x0-.6+o,b.z0-.6+o]];if(i%2)w=w.reverse();mkNPC(SH[i],vpick(PA),vpick(HA),vpick(SK),w,.095,1.1+vr()*.6,Math.floor(vr()*4))});
+  mkNPC(SH[8],PA[1],HA[1],SK[2],[[4.5,-25],[7.7,-25],[7.7,-16],[7.7,-34],[7.7,-25]],.12,1.0,0);
+  mkNPC('#c23b22','#2c3e50','#111111',SK[3],[[-33.5,-25],[-20,-25]],.04,.9,0);
+}
+setTime(document.querySelector('#gTime .on').dataset.t);
+
 
 /* ---------- ambientes (para el HUD, etiquetas y tabla de medidas) ---------- */
 const ROOMS=[
@@ -370,7 +491,7 @@ canvas.addEventListener('pointermove',e=>{
   else{orb.t-=dx*.006;orb.p=Math.max(.0001,Math.min(1.5,orb.p-dy*.005))}
 });
 canvas.addEventListener('pointerup',e=>{dragging=false;canvas.classList.remove('drag');if(moved<6&&performance.now()-tdown<450)pick(locked?null:e)});
-canvas.addEventListener('wheel',e=>{if(mode==='orbit'){orb.r=Math.max(4,Math.min(90,orb.r*(1+Math.sign(e.deltaY)*.08)));e.preventDefault()}},{passive:false});
+canvas.addEventListener('wheel',e=>{if(mode==='orbit'){orb.r=Math.max(4,Math.min(600,orb.r*(1+Math.sign(e.deltaY)*.08)));e.preventDefault()}},{passive:false});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;$('bPtr').classList.toggle('on',locked);$('bPtr').textContent=locked?'Mouse capturado':'Mouse libre'});
 $('bPtr').onclick=()=>{try{if(locked)document.exitPointerLock();else{const p=canvas.requestPointerLock&&canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}}catch(_){}};
 
@@ -406,6 +527,9 @@ function go(v){
   else if(v==='pa'){mode='walk';showAll();Object.assign(pl,{x:8.1,z:-3.0,h:Math.PI,pitch:0,foot:F1})}
   else if(v==='air'){mode='orbit';showAll();Object.assign(orb,{t:-1.15,p:1.02,r:31});orb.c.set(6.9,1.5,-5.9)}
   else if(v==='back'){mode='orbit';showAll();Object.assign(orb,{t:Math.PI+.7,p:1.25,r:24});orb.c.set(9.5,2.5,-5.9)}
+  else if(v==='town'){mode='orbit';showAll();Object.assign(orb,{t:-1.1,p:.95,r:330});orb.c.set(55,0,-55)}
+  else if(v==='dull'){mode='walk';showAll();Object.assign(pl,{x:-3,z:-25,h:0,pitch:0,foot:.09})}
+  else if(v==='bek'){mode='walk';showAll();Object.assign(pl,{x:-8,z:-25,h:Math.PI,pitch:0,foot:.09})}
   else if(v==='planPB'){mode='orbit';gPA.visible=false;gRoof.visible=false;$('bRoof').classList.remove('on');Object.assign(orb,{t:0,p:.0001,r:21});orb.c.set(7.0,0,-5.9)}
   else if(v==='planPA'){mode='orbit';gPA.visible=true;gRoof.visible=false;$('bRoof').classList.remove('on');Object.assign(orb,{t:0,p:.0001,r:21});orb.c.set(7.0,3.8,-5.9)}
   $('cross').style.display=mode==='walk'?'block':'none';
@@ -419,6 +543,7 @@ $('bLab').onclick=()=>{gLab.visible=!gLab.visible;$('bLab').classList.toggle('on
 /* ---------- minimapa de planta (mismo sistema del plano) ---------- */
 const mc=$('map'),mg=mc.getContext('2d');
 function drawMap(){
+  {const near=pl.x>-10&&pl.x<18&&pl.z<4&&pl.z>-16;const show=mode==='walk'?near:orb.r<60;mc.style.display=show?'block':'none';if(!show)return}
   const lv=pl.foot>3.2&&mode==='walk'||(mode==='orbit'&&gPA.visible&&!gRoof.visible&&orb.c.y>2)?1:0;
   const yref=lv?F1+.7:F0+.7, W=mc.width,H=mc.height, x0=-120,x1=1400,w0=-80,w1=1280, k=Math.min((W-20)/(x1-x0),(H-20)/(w1-w0));
   const px=X=>10+(X-x0)*k, py=Wc=>H-10-(Wc-w0)*k;
@@ -438,11 +563,13 @@ function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-last)/1000);last=now;
   updDoors(dt);
+  for(const n of NPCS)updNPC(n,dt);
+  {const big=mode==='orbit'&&orb.r>60;scene.fog.near=big?1200:70;scene.fog.far=big?4000:320}
   if(mode==='walk'){stepWalk(dt);camera.up.set(0,1,0);camera.position.set(pl.x,pl.foot+1.65,pl.z);camera.rotation.set(pl.pitch,-pl.h-Math.PI/2,0);camera.fov=72}
-  else{camera.fov=orb.p<.2?55:60;const r=orb.r;camera.up.set(0,orb.p<.15?0:1,orb.p<.15?-1:0);camera.position.set(orb.c.x+r*Math.sin(orb.p)*Math.cos(orb.t),orb.c.y+r*Math.cos(orb.p),orb.c.z+r*Math.sin(orb.p)*Math.sin(orb.t));camera.lookAt(orb.c)}
+  else{if(keys.KeyW||keys.ArrowUp)orb.r=Math.max(4,orb.r*(1-dt*.9));if(keys.KeyS||keys.ArrowDown)orb.r=Math.min(600,orb.r*(1+dt*.9));if(keys.KeyA||keys.ArrowLeft)orb.t-=dt*.9;if(keys.KeyD||keys.ArrowRight)orb.t+=dt*.9;camera.fov=orb.p<.2?55:60;const r=orb.r;camera.up.set(0,orb.p<.15?0:1,orb.p<.15?-1:0);camera.position.set(orb.c.x+r*Math.sin(orb.p)*Math.cos(orb.t),orb.c.y+r*Math.cos(orb.p),orb.c.z+r*Math.sin(orb.p)*Math.sin(orb.t));camera.lookAt(orb.c)}
   camera.updateProjectionMatrix();
   hudT+=dt;if(hudT>.12){hudT=0;hover();
-    if(mode==='walk'){const lv=pl.foot>3.2?1:0;const r=roomAt(pl.x,pl.z,lv);const ex=pl.x/S<130||pl.x/S>1345||(-pl.z/S)<0||(-pl.z/S)>1250;$('room').textContent=r?r.n:(ex?'Exterior':(lv?'Planta alta':'Planta baja'));$('sub').textContent=(r&&r.a?'Plano: '+(r.sub?r.sub.replace('plano: ',''):r.a.toFixed(2)+' m²'):'')+'  ·  nivel '+(pl.foot).toFixed(2)+' m'}
+    if(mode==='walk'){const lv=pl.foot>3.2?1:0;const r=roomAt(pl.x,pl.z,lv);const ex=pl.x/S<130||pl.x/S>1345||(-pl.z/S)<0||(-pl.z/S)>1250;$('room').textContent=r?r.n:(vname()||(ex?'Exterior':(lv?'Planta alta':'Planta baja')));$('sub').textContent=(r&&r.a?'Plano: '+(r.sub?r.sub.replace('plano: ',''):r.a.toFixed(2)+' m²'):'')+'  ·  nivel '+(pl.foot).toFixed(2)+' m'}
     else{$('room').textContent=gRoof.visible?'Vista aérea':(gPA.visible?'Planta alta (techo oculto)':'Planta baja (planta alta y techo ocultos)');$('sub').textContent='arrastrá para girar · rueda para acercar'}}
   mapT+=dt;if(mapT>.1){mapT=0;drawMap()}
   renderer.render(scene,camera);
@@ -461,6 +588,7 @@ function frame(now){
   <li><b>Acceso principal:</b> modelé la puerta 125x250 en el muro del Hall externo y una abertura libre de ~1,35 m frente a la escalera, como se ve en planta.</li>
   <li><b>Cubierta:</b> representada como losa plana con parapetos a ~8,0 m (tapa la chapa de zinc i=10%; no se modeló la pendiente ni las cerchas).</li>
   <li><b>Acabados:</b> sólo los que muestran los renders (madera listonada, piedra, deck). Colores (crema claro con divisiones celestes) y pisos son sólo ambientación: el plano no los define.</li>
+  <li><b>Pueblo, supermercado Dullios, taller Autoeléctrica Beker y personas:</b> son ambientación generada al azar (no vienen de planos). Las casas simples y las manzanas son aleatorias; el interior de Dullios y Beker es ficticio.</li>
   <li>El mobiliario es el que aparece dibujado en planta (isla, mesa, sofá, camas, sanitarios), como cajas simples.</li>
   <li>No se agregó ningún ambiente ni abertura que no figure en el plano. Vegetación y cercos exteriores son mínimos.</li>
   </ul>
@@ -469,6 +597,7 @@ function frame(now){
 $('bMenu').onclick=()=>{const o=$('top').classList.toggle('open');$('bMenu').classList.toggle('on',o);$('bMenu').textContent=o?'✕':'☰'};
 function closeMenu(){if(innerWidth<900){$('top').classList.remove('open');$('bMenu').classList.remove('on');$('bMenu').textContent='☰'}}
 document.querySelectorAll('#gView button,#gPlan button,#gTime button').forEach(b=>b.addEventListener('click',closeMenu));
+$('bNpc').onclick=()=>{gNpc.visible=!gNpc.visible;$('bNpc').classList.toggle('on',gNpc.visible)};
 $('bFurn').onclick=()=>{const on=!gFurn.visible;gFurn.visible=on;gFurnPA.visible=on;$('bFurn').classList.toggle('on',on)};
 document.querySelectorAll('#dpad [data-k]').forEach(b=>{const k=b.dataset.k;const dn=e=>{e.preventDefault();e.stopPropagation();keys[k]=true;b.classList.add('p');try{b.setPointerCapture(e.pointerId)}catch(_){}};const up=e=>{keys[k]=false;b.classList.remove('p')};b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);b.addEventListener('contextmenu',e=>e.preventDefault())});
 $('bAct').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleNearest()});
